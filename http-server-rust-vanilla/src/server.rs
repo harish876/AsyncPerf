@@ -1,5 +1,4 @@
 use crate::connection_handler::{ConnectionState, find_request_end, process_http_request};
-use crate::thread_pool::ThreadPool;
 use libc::{
     EPOLL_CTL_ADD, EPOLL_CTL_DEL, EPOLLIN, EPOLLOUT, close, epoll_create1, epoll_ctl, epoll_event,
     epoll_wait,
@@ -10,7 +9,6 @@ use std::{
     io,
     net::{TcpListener, TcpStream},
     os::fd::{AsRawFd, RawFd},
-    thread,
 };
 
 use log::{debug, error};

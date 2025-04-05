@@ -13,9 +13,6 @@
 
 #define BACKLOG 128 // how many pending connections queue will hold
 
-// Global client counter
-int client_counter = 0;
-
 int main(int argc, char *argv[]) {
   if (argc != 2) {
     fprintf(stderr, "Usage: %s <mode>\n", argv[0]);
@@ -40,8 +37,6 @@ int main(int argc, char *argv[]) {
     return 1;
   }
 
-  // Since the tester restarts your program quite often, setting SO_REUSEADDR
-  // ensures that we don't run into 'Address already in use' errors
   int reuse = 1;
   if (setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR, &reuse, sizeof(reuse)) <
       0) {
@@ -63,20 +58,10 @@ int main(int argc, char *argv[]) {
     return 1;
   }
 
-  printf("Waiting for a client to connect...\n");
+  printf("Running server with epoll - single threaded");
 
-  if (strcmp(argv[1], "thread_pool") == 0) {
-    use_thread_pool(server_fd);
-  } else if (strcmp(argv[1], "threads") == 0) {
-    use_threads(server_fd);
-  } else if (strcmp(argv[1], "epoll") == 0) {
-    set_non_blocking(server_fd);
-    use_epoll(server_fd);
-  } else {
-    fprintf(stderr, "Invalid mode: %s\n", argv[1]);
-    fprintf(stderr, "Modes: thread_pool, threads, epoll\n");
-    return 1;
-  }
+  set_non_blocking(server_fd);
+  use_epoll(server_fd);
 
   close(server_fd);
 

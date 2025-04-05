@@ -12,6 +12,4 @@ typedef struct {
   size_t body_length;
 } request_info;
 
-CONNECTION_STATUS handle_connection(int conn);
-
 #endif // CONNECTION_HANDLER_H
