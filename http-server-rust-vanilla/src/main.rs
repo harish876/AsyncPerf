@@ -3,7 +3,7 @@ use std::{env, net::TcpListener};
 
 fn main() -> std::io::Result<()> {
     let args: Vec<String> = env::args().collect();
-    let binding = "threads".to_string();
+    let binding = "epoll".to_string();
     let mode = args.get(1).unwrap_or(&binding);
     let listener = TcpListener::bind("0.0.0.0:4221").unwrap();
 
