@@ -1,4 +1,6 @@
+use env_logger::Builder;
 use http_server_rust::server;
+use log::{LevelFilter, info};
 use std::{env, net::TcpListener};
 
 fn main() -> std::io::Result<()> {
@@ -7,7 +9,9 @@ fn main() -> std::io::Result<()> {
     let mode = args.get(1).unwrap_or(&binding);
     let listener = TcpListener::bind("0.0.0.0:4221").unwrap();
 
-    println!("Running server with mode: {}", mode);
+    Builder::new().filter_level(LevelFilter::Info).init();
+
+    info!("Running server with mode: {}", mode);
 
     if mode == "threads" {
         server::use_threads(listener.try_clone().unwrap());
