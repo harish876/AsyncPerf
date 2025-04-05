@@ -15,81 +15,6 @@
 #define POOL_SIZE 2
 #define MAX_EVENTS 10
 
-extern int client_counter;
-
-void handle_task(void *arg) {
-  int conn = *(int *)arg;
-  free(arg); // Free the allocated memory for the connection descriptor
-  handle_connection(conn);
-}
-
-void *handle_connection_wrapper(void *arg) {
-  int conn = *(int *)arg;
-  free(arg); // Free the allocated memory for the connection descriptor
-  handle_connection(conn);
-  return NULL;
-}
-
-void use_thread_pool(int server_fd) {
-  thread_pool_t pool;
-  thread_pool_init(&pool, POOL_SIZE);
-
-  struct sockaddr_in client_addr;
-  socklen_t client_addr_len;
-
-  while (1) {
-    client_addr_len = sizeof(client_addr);
-    int conn =
-        accept(server_fd, (struct sockaddr *)&client_addr, &client_addr_len);
-    if (conn < 0) {
-      break;
-    }
-
-    // Increment the client counter
-    client_counter++;
-    int current_client = client_counter;
-
-    // Allocate memory for the connection descriptor and create a task
-    int *conn_ptr = malloc(sizeof(int));
-    *conn_ptr = conn;
-
-    // Add the task to the task queue
-    task_queue_push(&pool.task_queue, handle_task, conn_ptr);
-
-    // printf("Client %d connected\n", current_client);
-  }
-
-  thread_pool_destroy(&pool);
-}
-
-void use_threads(int server_fd) {
-  struct sockaddr_in client_addr;
-  socklen_t client_addr_len;
-  pthread_t tid;
-
-  while (1) {
-    client_addr_len = sizeof(client_addr);
-    int conn =
-        accept(server_fd, (struct sockaddr *)&client_addr, &client_addr_len);
-    if (conn < 0) {
-      break;
-    }
-
-    // Increment the client counter
-    client_counter++;
-    int current_client = client_counter;
-
-    // Allocate memory for the connection descriptor and pass it to the thread
-    int *conn_ptr = malloc(sizeof(int));
-    *conn_ptr = conn;
-
-    pthread_create(&tid, NULL, handle_connection_wrapper, conn_ptr);
-    pthread_detach(tid); // Detach the thread to avoid memory leaks
-
-    // printf("Client %d connected\n", current_client);
-  }
-}
-
 int set_non_blocking(int fd) {
   int old_option = fcntl(fd, F_GETFL);
   int new_option = old_option | O_NONBLOCK;
@@ -148,15 +73,7 @@ void use_epoll(int server_fd) {
           continue;
         }
       } else {
-        CONNECTION_STATUS status = handle_connection(events[i].data.fd);
-        if (status == WOULD_BLOCK) {
-          continue;
-        } else if (status == COMPLETE) {
-          close(events[i].data.fd);
-        } else {
-          close(events[i].data.fd);
-          perror("error at handle_connection");
-        }
+        // TODO: with state machine
       }
     }
   }

@@ -1,7 +1,4 @@
-use crate::connection_handler::{
-    ConnectionState, find_request_end, handle_connection, process_http_request,
-};
-use crate::thread_pool::ThreadPool;
+use crate::connection_handler::{ConnectionState, find_request_end, process_http_request};
 use libc::{
     EPOLL_CTL_ADD, EPOLL_CTL_DEL, EPOLLIN, EPOLLOUT, close, epoll_create1, epoll_ctl, epoll_event,
     epoll_wait,
@@ -12,31 +9,9 @@ use std::{
     io,
     net::{TcpListener, TcpStream},
     os::fd::{AsRawFd, RawFd},
-    thread,
 };
 
 use log::{debug, error};
-
-pub fn use_threads(listener: TcpListener) {
-    for stream in listener.incoming() {
-        let stream = stream.unwrap();
-
-        thread::spawn(move || {
-            handle_connection(&stream);
-        });
-    }
-}
-
-pub fn use_thread_pool(listener: TcpListener, thread_pool_size: usize) {
-    let pool = ThreadPool::new(thread_pool_size);
-    for stream in listener.incoming() {
-        let stream = stream.unwrap();
-
-        pool.execute(move || {
-            handle_connection(&stream);
-        });
-    }
-}
 
 const MAX_EVENTS: usize = 1024;
 pub fn use_epoll(listener: TcpListener) -> io::Result<()> {
