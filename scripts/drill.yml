@@ -29,9 +29,9 @@ plan:
     tags:
       - json
 
-  - name: Waiting some seconds on the Json endpoint
-    delay:
-      seconds: 1
+  # - name: Waiting some seconds on the Json endpoint
+  #   delay:
+  #     seconds: 1
   
   - name: Assert json request response code
     assert:

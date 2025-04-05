@@ -15,9 +15,9 @@ fn main() -> std::io::Result<()> {
         let thread_pool_size = if mode == "thread_pool" {
             args.get(2)
                 .and_then(|s| s.parse::<usize>().ok())
-                .unwrap_or(2) // Default pool size if not specified or invalid
+                .unwrap_or(2)
         } else {
-            2 // Default value for other modes (though not used)
+            2
         };
         server::use_thread_pool(listener.try_clone().unwrap(), thread_pool_size);
     } else if mode == "epoll" {

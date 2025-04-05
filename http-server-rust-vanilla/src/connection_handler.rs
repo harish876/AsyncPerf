@@ -118,7 +118,7 @@ pub fn handle_connection(mut stream: &TcpStream) -> ConnectionStatus {
         }
     } else if method == "POST" && path == "/json" {
         let content_type = headers
-            .get("content-type") // Note: using lowercase key
+            .get("content-type")
             .cloned()
             .unwrap_or_else(|| "application/json".to_string());
 
@@ -152,8 +152,10 @@ pub fn handle_connection(mut stream: &TcpStream) -> ConnectionStatus {
 
     match stream.write_all(response.as_bytes()) {
         Ok(_) => {
-            // Ensure data is sent
             if let Err(e) = stream.flush() {
+                if e.kind() == ErrorKind::WouldBlock {
+                    return ConnectionStatus::WouldBlock;
+                }
                 eprintln!("Failed to flush response: {}", e);
                 return ConnectionStatus::Error;
             } else {
@@ -161,6 +163,9 @@ pub fn handle_connection(mut stream: &TcpStream) -> ConnectionStatus {
             }
         }
         Err(e) => {
+            if e.kind() == ErrorKind::WouldBlock {
+                return ConnectionStatus::WouldBlock;
+            }
             eprintln!("Failed to write response: {}", e);
             return ConnectionStatus::Error;
         }

@@ -33,8 +33,6 @@ pub fn use_thread_pool(listener: TcpListener, thread_pool_size: usize) {
 const MAX_EVENTS: usize = 1024;
 pub fn use_epoll(listener: TcpListener) -> io::Result<()> {
     unsafe {
-        listener.set_nonblocking(true)?;
-
         let epoll_fd = epoll_create1(0);
         if epoll_fd == -1 {
             return Err(io::Error::last_os_error());
