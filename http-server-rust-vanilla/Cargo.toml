@@ -9,3 +9,5 @@ epoll = "4.3.3"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 polling = "3.7.4"
+log = "0.4"
+env_logger = "0.10"
