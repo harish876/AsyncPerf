@@ -36,7 +36,7 @@
 2. **Results Comparator (`diff.py`)**: Generates side-by-side visualizations comparing implementations
 3. **Performance Dashboard**: Generates 4-in-1 visualization charts showing key metrics together
 
-![All Metrics Comparison](/data/results/all_metrics_comparison.png)
+![All Metrics Comparison](/data/results/json/all_metrics_comparison.png)
 *Figure: 4-in-1 visualization showing key performance metrics comparing C and Rust implementations*
 
 ## Challenges
