@@ -14,11 +14,11 @@ typedef struct {
   char body[BUFFER_SIZE];
 } RequestContext;
 
-typedef enum { READ, PROCESS, WRITE, FLUSH } ConnectionState;
+typedef enum { READ, PROCESS, WRITE, FLUSH } SConnectionState;
 
 typedef struct {
   int fd;
-  ConnectionState state;
+  SConnectionState state;
   char buffer[BUFFER_SIZE];
   size_t read;
   RequestContext context;
