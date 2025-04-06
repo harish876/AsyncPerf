@@ -15,12 +15,6 @@
 #define BACKLOG 128 // how many pending connections queue will hold
 
 int main(int argc, char *argv[]) {
-  if (argc != 2) {
-    fprintf(stderr, "Usage: %s <mode>\n", argv[0]);
-    fprintf(stderr, "Modes: thread_pool, threads, epoll\n");
-    return 1;
-  }
-
   setbuf(stdout, NULL);
   setbuf(stderr, NULL);
 

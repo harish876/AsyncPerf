@@ -1,6 +1,6 @@
 ---
 
-concurrency: 1000
+concurrency: 500
 base: 'http://localhost:4221'
 iterations: 10000
 rampup: 2
@@ -28,10 +28,6 @@ plan:
     assign: json
     tags:
       - json
-
-  # - name: Waiting some seconds on the Json endpoint
-  #   delay:
-  #     seconds: 1
   
   - name: Assert json request response code
     assert:
