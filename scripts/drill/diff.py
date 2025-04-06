@@ -4,6 +4,7 @@ import os
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.ticker import FuncFormatter
+from datetime import datetime
 
 def load_benchmark_file(filename):
     """Load a benchmark JSON file"""
@@ -36,6 +37,75 @@ def organize_by_config(data1, data2):
             result[config]['file2'] = entry
     
     return result
+
+def organize_and_average_configs(data1, data2):
+    """Organize benchmark data by config name and average duplicate configs"""
+    # First, collect all entries by config name
+    collected = {}
+    
+    # Process first file
+    for entry in data1:
+        config = entry.get('config')
+        if config:
+            if config not in collected:
+                collected[config] = {'file1': [], 'file2': []}
+            collected[config]['file1'].append(entry)
+    
+    # Process second file
+    for entry in data2:
+        config = entry.get('config')
+        if config:
+            if config not in collected:
+                collected[config] = {'file1': [], 'file2': []}
+            collected[config]['file2'].append(entry)
+    
+    # Now average any duplicates
+    result = {}
+    for config, entries in collected.items():
+        result[config] = {
+            'file1': average_duplicate_entries(entries['file1']) if entries['file1'] else None,
+            'file2': average_duplicate_entries(entries['file2']) if entries['file2'] else None
+        }
+    
+    return result
+
+def average_duplicate_entries(entries):
+    """Average multiple benchmark entries with the same config name"""
+    if not entries:
+        return None
+    
+    if len(entries) == 1:
+        return entries[0]  # No need to average
+    
+    # Create a template for the averaged result
+    avg_result = {
+        'config': entries[0]['config'],
+        'metadata': entries[0]['metadata'],  # Keep metadata from first entry
+        'endpoint': entries[0].get('endpoint', 'unknown'),
+        'timestamp': datetime.now().isoformat(),
+        'runs': sum(entry.get('runs', 1) for entry in entries),  # Sum all runs
+        'summary': {}
+    }
+    
+    # Collect all metrics that appear in any entry
+    all_metrics = set()
+    for entry in entries:
+        if 'summary' in entry:
+            all_metrics.update(entry['summary'].keys())
+    
+    # Average each metric
+    for metric in all_metrics:
+        values = []
+        for entry in entries:
+            if 'summary' in entry and metric in entry['summary']:
+                value = entry['summary'][metric]
+                if isinstance(value, (int, float)):
+                    values.append(value)
+        
+        if values:
+            avg_result['summary'][metric] = round(sum(values) / len(values), 2)
+    
+    return avg_result
 
 def calculate_percent_diff(val1, val2):
     """Calculate percent difference between two values"""
@@ -388,7 +458,7 @@ def main():
     file2_name = args.file2_name if args.file2_name else os.path.basename(args.file2).replace('_json_results.json', '')
     
     # Organize data by config
-    organized_data = organize_by_config(data1, data2)
+    organized_data = organize_and_average_configs(data1, data2)
     
     # Create output directory if it doesn't exist
     os.makedirs(args.output_dir, exist_ok=True)
