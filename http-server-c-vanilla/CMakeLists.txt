@@ -39,17 +39,19 @@ include_directories(${unofficial-http-parser_INCLUDE_DIRS})
 add_library(thread_pool STATIC lib/thread_pool.c)
 add_library(connection_handler STATIC lib/connection_handler.c)
 add_library(server STATIC lib/server.c)
+add_library(logging STATIC lib/logging.c)
 
 # Link the http-parser library to the connection_handler library
-target_link_libraries(connection_handler PRIVATE unofficial::http_parser::http_parser yyjson)
-target_link_libraries(server PRIVATE connection_handler thread_pool)
+target_link_libraries(connection_handler PRIVATE unofficial::http_parser::http_parser yyjson logging)
+target_link_libraries(server PRIVATE connection_handler thread_pool logging)
 
 add_executable(http_server_c ${SOURCE_FILES})
 
-target_link_libraries(http_server_c PRIVATE pthread unofficial::http_parser::http_parser thread_pool connection_handler server)
+target_link_libraries(http_server_c PRIVATE pthread unofficial::http_parser::http_parser thread_pool connection_handler server logging)
 
 # Add an option to toggle the use of http-parser
 option(USE_HTTP_PARSER "Set to ON to use http-parser, OFF for manual parsing" OFF)
+add_definitions(-DLOG_LEVEL=LOG_LEVEL_INFO)
 
 # Pass the option as a compile definition
 if(USE_HTTP_PARSER)
