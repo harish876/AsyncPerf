@@ -57,11 +57,21 @@ EXPOSE 4221
 # Make the http-server script executable
 RUN chmod +x ./scripts/http-server.sh
 
-# Expose the server port
-EXPOSE 4221
-
 # Set the entrypoint to your http-server script
-ENTRYPOINT ["./scripts/http-server.sh"]
-
-# Default argument is "epoll" but can be overridden when running the container
-CMD ["epoll"]
+ENTRYPOINT ["/bin/bash", "-c", "\
+  ./scripts/http-server.sh $0 & \
+  SERVER_PID=$! && \
+  sleep 2 && \
+  echo \"Server started with PID $SERVER_PID\" && \
+  mkdir -p /app/results && \
+  echo \"Starting profiling for 130 seconds...\" && \
+  nperf record -p $SERVER_PID -o /app/results/nperf_profile_c.data -l 130 --do-not-send-sigstop && \
+  echo \"Profiling completed, terminating server...\" && \
+  kill -15 $SERVER_PID && \
+  sleep 2 && \
+  if kill -0 $SERVER_PID 2>/dev/null; then \
+    echo \"Server still running, force killing...\" && \
+    kill -9 $SERVER_PID; \
+  fi && \
+  echo \"Server terminated successfully\" \
+"]

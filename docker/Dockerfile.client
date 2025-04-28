@@ -1,16 +1,37 @@
-FROM rust:slim-bullseye
+FROM python:3.9-slim
 
-# Install dependencies for drill
+# Install dependencies for benchmarking
 RUN apt-get update && apt-get install -y \
-    curl \
     build-essential \
+    cmake \
+    git \
+    curl \
+    zip \
+    unzip \
+    tar \
     pkg-config \
     libssl-dev \
+    lsof \
     --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
+# Install Python dependencies
+RUN pip install statistics matplotlib numpy pyyaml
+
+# Make sure Rust is properly installed and available in PATH
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+ENV PATH="/root/.cargo/bin:${PATH}"
+
+# Verify Rust installation
+RUN rustc --version && cargo --version
+
 # Install drill
-RUN cargo install drill
+WORKDIR /opt
+RUN git clone https://github.com/harish876/drill.git && \
+    cd drill && \
+    cargo build --release && \
+    mv ./target/release/drill /usr/local/bin
+
 
 # Set working directory
 WORKDIR /app
@@ -18,6 +39,12 @@ WORKDIR /app
 # Copy your scripts directory
 COPY ./scripts /app/scripts
 
-# Default command to run drill
-ENTRYPOINT ["drill"]
-CMD ["--benchmark", "/app/scripts/drill.yml", "--stats", "--tags", "json"]
+# Create results directory structure
+RUN mkdir -p /app/results/json
+
+# Set working directory to results/json
+WORKDIR /app/results/json
+
+# Default command to run benchmark
+ENTRYPOINT ["python3", "/app/scripts/drill/bench.py"]
+CMD ["--tags", "json", "--out", "/app/results/benchmark_rust_json_results.json", "--delay", "5"]

@@ -36,6 +36,9 @@ COPY ./http-server-rust-vanilla .
 # Expose the server port
 EXPOSE 4221
 
+# Compile the server
+RUN cargo build --release
+
 # Run the server with epoll mode
 ENTRYPOINT ["cargo"]
 CMD ["run", "epoll"]

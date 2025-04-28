@@ -191,16 +191,13 @@ char *process_http_request(const char *request) {
  * failed
  */
 ConnectionState *connection_state_new() {
-  // Allocate the connection state struct
   ConnectionState *state = malloc(sizeof(ConnectionState));
   if (!state) {
     return NULL;
   }
 
-  // Initialize as READ state
   state->type = STATE_READ;
 
-  // Allocate initial buffer with default capacity
   const size_t initial_capacity = 4096;
   state->data.read.buffer = malloc(initial_capacity);
 
@@ -210,7 +207,6 @@ ConnectionState *connection_state_new() {
     return NULL;
   }
 
-  // Set initial values
   state->data.read.capacity = initial_capacity;
   state->data.read.bytes_read = 0;
 

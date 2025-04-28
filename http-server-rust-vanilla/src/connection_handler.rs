@@ -1,6 +1,4 @@
 use std::collections::HashMap;
-use std::io::{ErrorKind, prelude::*};
-use std::net::TcpStream;
 
 use log::{debug, error};
 use serde::{Deserialize, Serialize};
@@ -18,6 +16,7 @@ pub enum ConnectionStatus {
     Error,
 }
 
+#[derive(Clone)]
 pub enum ConnectionState {
     Read {
         buffer: Vec<u8>,
