@@ -48,8 +48,63 @@
 3. Using perf and bcc ebpf profiler proved difficult for generating flamegraphs. Documentation examples did not work as expected.
 4. Used `kout/not-perf` GitHub library for flamegraph generation with custom modifications.
 
+### Commands
+Build C Server
+
+```
+docker build -t http-server/c -f ./docker/Dockerfile.c.server .
+```
+
+Run C Server
+```
+docker run --cpuset-cpus="0" \
+  --privileged \
+  --security-opt seccomp=unconfined \
+  -p 4221:4221 \
+  -v $(pwd)/results:/app/results \
+  http-server/c 
+```
+--------------------------------------
+
+Build Rust Server
+
+```
+docker build -t http-server/rust -f ./docker/Dockerfile.rust.server .
+```
+
+Run Rust Server
+```
+docker run --cpuset-cpus="0" \
+  --privileged \
+  --security-opt seccomp=unconfined \
+  -p 4221:4221 \
+  -v $(pwd)/results:/app/results \
+  http-server/rust 
+```
+
+Build Client
+```
+docker build -t http-server/client -f docker/Dockerfile.client .
+```
+
+Run Client
+```
+docker run --network="host" --cpuset-cpus="1" -v "$(pwd)/results:/app/results" http-server/client\
+  --tags json --out /app/results/benchmark_c_json_results.json --config-dir /app/scripts/drill/config --runs 3 --delay 5
+```
+
 ### Next Steps
 1. Structure results more systematically
 2. Debug issues in native implementation
 3. Implement a CPU-intensive endpoint to compare computational performance
 4. Add compression (zlib) testing to evaluate I/O with computation
+
+### Markers
+ - Perf -g flag
+ - remove cooldown
+ - localhost perfing
+ - measure 1 run / 1 request (30 seconds)
+ - CPU/memory usage
+ - Move to MIO-Rust libuv/libevent-C
+ - Clang/LLVM 1.61
+ - ```RelWithDebInfo	-O2 -g -DNDEBUG	Good     optimization with debug info```

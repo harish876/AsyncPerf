@@ -5,7 +5,6 @@ use libc::{
 };
 use std::io::{ErrorKind, Read, Write};
 use std::{
-    collections::HashMap,
     io,
     net::{TcpListener, TcpStream},
     os::fd::{AsRawFd, RawFd},
@@ -14,6 +13,8 @@ use std::{
 use log::{debug, error};
 
 const MAX_EVENTS: usize = 1024;
+const FD_SETSIZE: usize = 1024;
+
 pub fn use_epoll(listener: TcpListener) -> io::Result<()> {
     unsafe {
         let epoll_fd = epoll_create1(0);
@@ -33,7 +34,8 @@ pub fn use_epoll(listener: TcpListener) -> io::Result<()> {
         }
 
         let mut events = vec![epoll_event { events: 0, u64: 0 }; MAX_EVENTS];
-        let mut connections: HashMap<RawFd, (TcpStream, ConnectionState)> = HashMap::new();
+        let mut connections: Vec<Option<(TcpStream, ConnectionState)>> = Vec::with_capacity(FD_SETSIZE);
+        connections.resize_with(FD_SETSIZE, || None);
 
         'event_loop: loop {
             let n = epoll_wait(epoll_fd, events.as_mut_ptr(), MAX_EVENTS as i32, -1);
@@ -64,16 +66,22 @@ pub fn use_epoll(listener: TcpListener) -> io::Result<()> {
                                 continue;
                             }
 
-                            connections.insert(
-                                conn_fd,
-                                (
-                                    stream,
-                                    ConnectionState::Read {
-                                        buffer: Vec::with_capacity(4096),
-                                        bytes_read: 0,
-                                    },
-                                ),
-                            );
+                            // Check fd bounds before inserting
+                            let fd_usize = conn_fd as usize;
+                            if fd_usize >= FD_SETSIZE {
+                                error!("File descriptor {} exceeds maximum size", conn_fd);
+                                libc::close(conn_fd);
+                                continue;
+                            }
+
+                            // Insert into vector instead of HashMap
+                            connections[fd_usize] = Some((
+                                stream,
+                                ConnectionState::Read {
+                                    buffer: Vec::with_capacity(4096),
+                                    bytes_read: 0,
+                                },
+                            ));
                         }
                         Err(ref e) if e.kind() == io::ErrorKind::WouldBlock => {
                             continue;
@@ -84,7 +92,14 @@ pub fn use_epoll(listener: TcpListener) -> io::Result<()> {
                         }
                     }
                 } else {
-                    let (stream, state) = match connections.get_mut(&fd) {
+                    // Use vector index instead of HashMap get_mut
+                    let fd_usize = fd as usize;
+                    if fd_usize >= FD_SETSIZE {
+                        error!("Invalid file descriptor: {}", fd);
+                        continue;
+                    }
+
+                    let (stream, state) = match &mut connections[fd_usize] {
                         Some(conn) => conn,
                         None => continue,
                     };
@@ -169,8 +184,11 @@ pub fn use_epoll(listener: TcpListener) -> io::Result<()> {
                     }
                 }
             }
+            
+            // Clean up completed connections
             for fd in completed_fds {
-                if let Some((_, _)) = connections.remove(&fd) {
+                let fd_usize = fd as usize;
+                if fd_usize < FD_SETSIZE {
                     let mut event = epoll_event { events: 0, u64: 0 };
                     if epoll_ctl(epoll_fd, EPOLL_CTL_DEL, fd, &mut event) == -1 {
                         error!(
@@ -179,6 +197,8 @@ pub fn use_epoll(listener: TcpListener) -> io::Result<()> {
                             io::Error::last_os_error()
                         );
                     }
+                    connections[fd_usize] = None;
+                    // close(fd); //->Implicitly dropped 
                 }
             }
         }

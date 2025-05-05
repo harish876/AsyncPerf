@@ -433,7 +433,7 @@ def main():
     parser.add_argument('file1', help='First benchmark JSON file')
     parser.add_argument('file2', help='Second benchmark JSON file')
     parser.add_argument('--metrics', nargs='+', 
-                        default=['requests_per_second', 'median_time', 'average_time', 'percentile_99'],
+                        default=['requests_per_second', 'percentile_90', 'percentile_95', 'percentile_98'],
                         help='Metrics to compare')
     parser.add_argument('--output-dir', default='.', help='Directory to save output plots')
     parser.add_argument('--file1-name', help='Label for file1 in plots')
