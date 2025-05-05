@@ -3,6 +3,10 @@ name = "http_server_rust"
 version = "0.1.0"
 edition = "2024"
 
+[profile.release]
+opt-level = 2  # Use -O2 instead of -O3
+debug = true   # Enable debug symbols (equivalent to -ggdb)
+
 [dependencies]
 libc = "0.2"
 epoll = "4.3.3"

@@ -39,6 +39,21 @@ EXPOSE 4221
 # Compile the server
 RUN cargo build --release
 
-# Run the server with epoll mode
-ENTRYPOINT ["cargo"]
-CMD ["run", "epoll"]
+# Run the server with profiling
+ENTRYPOINT ["/bin/bash", "-c", "\
+  ./target/release/http_server_rust $0 & \
+  SERVER_PID=$! && \
+  sleep 2 && \
+  echo \"Server started with PID $SERVER_PID\" && \
+  mkdir -p /app/results && \
+  echo \"Starting profiling for 130 seconds...\" && \
+  nperf record -p $SERVER_PID -o /app/results/nperf_profile_rust.data -l 130 --do-not-send-sigstop && \
+  echo \"Profiling completed, terminating server...\" && \
+  kill -15 $SERVER_PID && \
+  sleep 2 && \
+  if kill -0 $SERVER_PID 2>/dev/null; then \
+    echo \"Server still running, force killing...\" && \
+    kill -9 $SERVER_PID; \
+  fi && \
+  echo \"Server terminated successfully\" \
+"]

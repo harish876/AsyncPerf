@@ -36,7 +36,7 @@
 2. **Results Comparator (`diff.py`)**: Generates side-by-side visualizations comparing implementations
 3. **Performance Dashboard**: Generates 4-in-1 visualization charts showing key metrics together
 
-![All Metrics Comparison](/data/results/json/all_metrics_comparison.png)
+![All Metrics Comparison](/results/json/all_metrics_comparison.png)
 *Figure: 4-in-1 visualization showing key performance metrics comparing C and Rust implementations*
 
 ## Challenges
@@ -87,10 +87,26 @@ Build Client
 docker build -t http-server/client -f docker/Dockerfile.client .
 ```
 
-Run Client
+Run C Client
 ```
 docker run --network="host" --cpuset-cpus="1" -v "$(pwd)/results:/app/results" http-server/client\
   --tags json --out /app/results/benchmark_c_json_results.json --config-dir /app/scripts/drill/config --runs 3 --delay 5
+```
+
+Run Rust Client
+```
+docker run --network="host" --cpuset-cpus="1" -v "$(pwd)/results:/app/results" http-server/client\
+  --tags json --out /app/results/benchmark_rust_json_results.json --config-dir /app/scripts/drill/config --runs 3 --delay 5
+```
+
+Run Client comparsion - All in One
+```
+python3 scripts/drill/diff.py ./results/benchmark_c_json_results.json ./results/benchmark_rust_json_results.json --all-in-one --output-dir ./results/json
+```
+
+Run Client comparsion - Individual
+```
+python3 scripts/drill/diff.py ./results/benchmark_c_json_results.json ./results/benchmark_rust_json_results.json --individual --output-dir ./results/json
 ```
 
 ### Next Steps
