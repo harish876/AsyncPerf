@@ -36,7 +36,7 @@
 2. **Results Comparator (`diff.py`)**: Generates side-by-side visualizations comparing implementations
 3. **Performance Dashboard**: Generates 4-in-1 visualization charts showing key metrics together
 
-![All Metrics Comparison](/data/results/all_metrics_comparison.png)
+![All Metrics Comparison](/data/results/json/all_metrics_comparison.png)
 *Figure: 4-in-1 visualization showing key performance metrics comparing C and Rust implementations*
 
 ## Challenges
@@ -99,7 +99,6 @@ docker run --network="host" --cpuset-cpus="1" -v "$(pwd)/results:/app/results" h
 3. Implement a CPU-intensive endpoint to compare computational performance
 4. Add compression (zlib) testing to evaluate I/O with computation
 
-
 ### Markers
  - Perf -g flag
  - remove cooldown
@@ -108,6 +107,4 @@ docker run --network="host" --cpuset-cpus="1" -v "$(pwd)/results:/app/results" h
  - CPU/memory usage
  - Move to MIO-Rust libuv/libevent-C
  - Clang/LLVM 1.61
- - ```
- RelWithDebInfo	-O2 -g -DNDEBUG	Good     optimization with debug info
- ```
+ - ```RelWithDebInfo	-O2 -g -DNDEBUG	Good     optimization with debug info```
