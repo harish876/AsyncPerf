@@ -39,12 +39,16 @@ WORKDIR /app
 # Copy your scripts directory
 COPY ./scripts /app/scripts
 
+#Args
+ARG ENDPOINT=json
+ENV ENDPOINT=${ENDPOINT}
+
 # Create results directory structure
-RUN mkdir -p /app/results/json
+RUN mkdir -p /app/results/${ENDPOINT}
 
 # Set working directory to results/json
-WORKDIR /app/results/json
+WORKDIR /app/results/${ENDPOINT}
 
 # Default command to run benchmark
 ENTRYPOINT ["python3", "/app/scripts/drill/bench.py"]
-CMD ["--tags", "json", "--out", "/app/results/benchmark_rust_json_results.json", "--delay", "5"]
+CMD ["--tags", "${ENDPOINT}", "--out", "/app/results/benchmark_rust_${ENDPOINT}_results.json", "--delay", "5"]

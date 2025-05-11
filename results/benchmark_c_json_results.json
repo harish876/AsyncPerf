@@ -11,18 +11,18 @@
     },
     "runs": 3,
     "summary": {
-      "average_time": 25.67,
+      "average_time": 27.33,
       "failed_requests": 0,
-      "median_time": 24.33,
-      "percentile_90": 33.67,
-      "percentile_95": 41.67,
-      "percentile_98": 63.33,
-      "percentile_99": 78.67,
-      "requests_per_second": 3837.07,
+      "median_time": 25.67,
+      "percentile_90": 37,
+      "percentile_95": 44.33,
+      "percentile_98": 56.33,
+      "percentile_99": 71.67,
+      "requests_per_second": 3592.64,
       "successful_requests": 10000,
       "total_requests": 10000
     },
-    "timestamp": "2025-05-05T09:12:40.401243"
+    "timestamp": "2025-05-11T23:05:11.603281"
   },
   {
     "config": "config2",
@@ -36,18 +36,18 @@
     },
     "runs": 3,
     "summary": {
-      "average_time": 42.33,
+      "average_time": 46.67,
       "failed_requests": 0,
-      "median_time": 39,
-      "percentile_90": 54.33,
-      "percentile_95": 65.33,
-      "percentile_98": 121.33,
-      "percentile_99": 159.33,
-      "requests_per_second": 5011.41,
+      "median_time": 44,
+      "percentile_90": 59,
+      "percentile_95": 70.67,
+      "percentile_98": 121,
+      "percentile_99": 158,
+      "requests_per_second": 4596.22,
       "successful_requests": 10000,
       "total_requests": 10000
     },
-    "timestamp": "2025-05-05T09:12:58.252688"
+    "timestamp": "2025-05-11T23:05:30.058735"
   },
   {
     "config": "config3",
@@ -61,17 +61,17 @@
     },
     "runs": 3,
     "summary": {
-      "average_time": 78.33,
+      "average_time": 108.33,
       "failed_requests": 0,
-      "median_time": 67.67,
-      "percentile_90": 103.67,
-      "percentile_95": 166.33,
-      "percentile_98": 239.67,
-      "percentile_99": 269.33,
-      "requests_per_second": 5419.29,
+      "median_time": 95.67,
+      "percentile_90": 149.33,
+      "percentile_95": 233.33,
+      "percentile_98": 306,
+      "percentile_99": 347.67,
+      "requests_per_second": 4059.3,
       "successful_requests": 10000,
       "total_requests": 10000
     },
-    "timestamp": "2025-05-05T09:13:15.577292"
+    "timestamp": "2025-05-11T23:05:49.397883"
   }
 ]
