@@ -48,14 +48,14 @@
 3. Using perf and bcc ebpf profiler proved difficult for generating flamegraphs. Documentation examples did not work as expected.
 4. Used `kout/not-perf` GitHub library for flamegraph generation with custom modifications.
 
-### Commands
-Build C Server
+# Commands
+### Build C Server
 
 ```
 docker build -t http-server/c -f ./docker/Dockerfile.c.server .
 ```
 
-Run C Server
+### Run C Server
 ```
 docker run --cpuset-cpus="0" \
   --privileged \
@@ -66,13 +66,13 @@ docker run --cpuset-cpus="0" \
 ```
 --------------------------------------
 
-Build Rust Server
+### Build Rust Server
 
 ```
 docker build -t http-server/rust -f ./docker/Dockerfile.rust.server .
 ```
 
-Run Rust Server
+### Run Rust Server
 ```
 docker run --cpuset-cpus="0" \
   --privileged \
@@ -82,40 +82,63 @@ docker run --cpuset-cpus="0" \
   http-server/rust 
 ```
 
-Build Client
+### Build Client for JSON Endpoint
 ```
-docker build -t http-server/client -f docker/Dockerfile.client .
+docker build --build-arg ENDPOINT=json -t http-server/client -f docker/Dockerfile.client .
 ```
 
-Run C Client
+### Build Client for Echo Endpoint
+```
+docker build --build-arg ENDPOINT=echo -t http-server/client -f docker/Dockerfile.client .
+```
+
+### Run C Client For JSON Endpoint
 ```
 docker run --network="host" --cpuset-cpus="1" -v "$(pwd)/results:/app/results" http-server/client\
   --tags json --out /app/results/benchmark_c_json_results.json --config-dir /app/scripts/drill/config --runs 3 --delay 5
 ```
 
-Run Rust Client
+### Run C Client For ECHO Endpoint
+```
+docker run --network="host" --cpuset-cpus="1" -v "$(pwd)/results:/app/results" http-server/client\
+  --tags echo --out /app/results/benchmark_c_echo_results.json --config-dir /app/scripts/drill/config --runs 3 --delay 5
+```
+
+## Run Rust Client For JSON Endpoint
 ```
 docker run --network="host" --cpuset-cpus="1" -v "$(pwd)/results:/app/results" http-server/client\
   --tags json --out /app/results/benchmark_rust_json_results.json --config-dir /app/scripts/drill/config --runs 3 --delay 5
 ```
 
-Run Client comparsion - All in One
+## Run Rust Client For ECHO Endpoint
+```
+docker run --network="host" --cpuset-cpus="1" -v "$(pwd)/results:/app/results" http-server/client\
+  --tags echo --out /app/results/benchmark_rust_echo_results.json --config-dir /app/scripts/drill/config --runs 3 --delay 5
+```
+
+### Run Client comparsion - All in One
 ```
 python3 scripts/drill/diff.py ./results/benchmark_c_json_results.json ./results/benchmark_rust_json_results.json --all-in-one --output-dir ./results/json
 ```
 
-Run Client comparsion - Individual
+### Run Client comparsion - Individual
 ```
 python3 scripts/drill/diff.py ./results/benchmark_c_json_results.json ./results/benchmark_rust_json_results.json --individual --output-dir ./results/json
 ```
 
-### Next Steps
+## Perf Commands
+```
+perf record -e cycles,instructions,tx_packets,cache-references,cache-misses,branch-instructions,branch-misses,rx_packets,tx_bytes,rx_bytes --filter "cpu == 0" --timeout 120000 -g ./http_server
+```
+
+
+## Next Steps
 1. Structure results more systematically
 2. Debug issues in native implementation
 3. Implement a CPU-intensive endpoint to compare computational performance
 4. Add compression (zlib) testing to evaluate I/O with computation
 
-### Markers
+## Markers
  - Perf -g flag
  - remove cooldown
  - localhost perfing
