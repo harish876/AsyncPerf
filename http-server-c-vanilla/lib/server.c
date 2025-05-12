@@ -57,8 +57,6 @@ void use_epoll(int server_fd) {
 
   ConnectionState *connections[FD_SETSIZE] = {NULL}; //we use hash maps in rust instead ???
 
-  LOG_INFO("Epoll server running on fd %d", server_fd);
-
   while (1) {
     int n = epoll_wait(epoll_fd, events, MAX_EVENTS, -1);
     int completed_fds[MAX_EVENTS]; 

@@ -82,14 +82,11 @@ docker run --cpuset-cpus="0" \
   http-server/rust 
 ```
 
-### Build Client for JSON Endpoint
+### Build Client
 ```
 docker build --build-arg ENDPOINT=json -t http-server/client -f docker/Dockerfile.client .
 ```
 
-### Build Client for Echo Endpoint
-```
-docker build --build-arg ENDPOINT=echo -t http-server/client -f docker/Dockerfile.client .
 ```
 
 ### Run C Client For JSON Endpoint
