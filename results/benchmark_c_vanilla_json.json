@@ -9,20 +9,20 @@
       "iterations": 10000,
       "rampup": 2
     },
-    "runs": 3,
+    "runs": 5,
     "summary": {
-      "average_time": 27.33,
+      "average_time": 22,
       "failed_requests": 0,
-      "median_time": 25.67,
-      "percentile_90": 37,
-      "percentile_95": 44.33,
-      "percentile_98": 56.33,
-      "percentile_99": 71.67,
-      "requests_per_second": 3592.64,
+      "median_time": 21.2,
+      "percentile_90": 27.6,
+      "percentile_95": 30.8,
+      "percentile_98": 41.4,
+      "percentile_99": 65.8,
+      "requests_per_second": 4281.37,
       "successful_requests": 10000,
       "total_requests": 10000
     },
-    "timestamp": "2025-05-11T23:05:11.603281"
+    "timestamp": "2025-05-13T03:03:23.831628"
   },
   {
     "config": "config2",
@@ -34,20 +34,20 @@
       "iterations": 10000,
       "rampup": 2
     },
-    "runs": 3,
+    "runs": 5,
     "summary": {
-      "average_time": 46.67,
+      "average_time": 48.6,
       "failed_requests": 0,
-      "median_time": 44,
-      "percentile_90": 59,
-      "percentile_95": 70.67,
-      "percentile_98": 121,
-      "percentile_99": 158,
-      "requests_per_second": 4596.22,
+      "median_time": 47,
+      "percentile_90": 59.2,
+      "percentile_95": 71.6,
+      "percentile_98": 111.6,
+      "percentile_99": 146.4,
+      "requests_per_second": 4280.38,
       "successful_requests": 10000,
       "total_requests": 10000
     },
-    "timestamp": "2025-05-11T23:05:30.058735"
+    "timestamp": "2025-05-13T03:03:58.951278"
   },
   {
     "config": "config3",
@@ -59,19 +59,19 @@
       "iterations": 10000,
       "rampup": 2
     },
-    "runs": 3,
+    "runs": 5,
     "summary": {
-      "average_time": 108.33,
+      "average_time": 100.2,
       "failed_requests": 0,
-      "median_time": 95.67,
-      "percentile_90": 149.33,
-      "percentile_95": 233.33,
-      "percentile_98": 306,
-      "percentile_99": 347.67,
-      "requests_per_second": 4059.3,
+      "median_time": 92.8,
+      "percentile_90": 131.6,
+      "percentile_95": 196,
+      "percentile_98": 273.8,
+      "percentile_99": 312.8,
+      "requests_per_second": 4250.01,
       "successful_requests": 10000,
       "total_requests": 10000
     },
-    "timestamp": "2025-05-11T23:05:49.397883"
+    "timestamp": "2025-05-13T03:04:34.254009"
   }
 ]

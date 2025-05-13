@@ -87,8 +87,6 @@ docker run --cpuset-cpus="0" \
 docker build --build-arg ENDPOINT=json -t http-server/client -f docker/Dockerfile.client .
 ```
 
-```
-
 ### Run C Client For JSON Endpoint
 ```
 docker run --network="host" --cpuset-cpus="1" -v "$(pwd)/results:/app/results" http-server/client\
@@ -144,3 +142,4 @@ perf record -e cycles,instructions,tx_packets,cache-references,cache-misses,bran
  - Move to MIO-Rust libuv/libevent-C
  - Clang/LLVM 1.61
  - ```RelWithDebInfo	-O2 -g -DNDEBUG	Good     optimization with debug info```
+ - 10 runs, error bars, without docker container, disabling runtime checks, alex's microbenchmarks

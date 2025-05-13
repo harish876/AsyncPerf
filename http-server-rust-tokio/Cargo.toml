@@ -3,6 +3,10 @@ name = "http_server_rust-tokio"
 version = "0.1.0"
 edition = "2024"
 
+[profile.release]
+opt-level = 3  # Use -O2 instead of -O3
+debug = true   # Enable debug symbols (equivalent to -ggdb)
+
 [dependencies]
 tokio = { version = "1", features = ["full", "net"] }
 hyper = { version = "0.14", features = ["full"] }

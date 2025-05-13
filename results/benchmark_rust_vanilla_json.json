@@ -1,7 +1,7 @@
 [
   {
     "config": "config1",
-    "endpoint": "echo",
+    "endpoint": "json",
     "metadata": {
       "base": "http://localhost:4221",
       "concurrency": 250,
@@ -9,24 +9,24 @@
       "iterations": 10000,
       "rampup": 2
     },
-    "runs": 3,
+    "runs": 5,
     "summary": {
-      "average_time": 19,
+      "average_time": 20.8,
       "failed_requests": 0,
-      "median_time": 18,
-      "percentile_90": 22.67,
-      "percentile_95": 24,
-      "percentile_98": 37,
-      "percentile_99": 85.33,
-      "requests_per_second": 5067.7,
+      "median_time": 19.6,
+      "percentile_90": 27.2,
+      "percentile_95": 30.8,
+      "percentile_98": 42,
+      "percentile_99": 75.2,
+      "requests_per_second": 4375.0,
       "successful_requests": 10000,
       "total_requests": 10000
     },
-    "timestamp": "2025-05-11T23:52:06.509397"
+    "timestamp": "2025-05-13T03:09:08.223122"
   },
   {
     "config": "config2",
-    "endpoint": "echo",
+    "endpoint": "json",
     "metadata": {
       "base": "http://localhost:4221",
       "concurrency": 500,
@@ -34,24 +34,24 @@
       "iterations": 10000,
       "rampup": 2
     },
-    "runs": 3,
+    "runs": 5,
     "summary": {
-      "average_time": 35.67,
+      "average_time": 37.4,
       "failed_requests": 0,
-      "median_time": 33.67,
-      "percentile_90": 41,
-      "percentile_95": 50,
-      "percentile_98": 97,
-      "percentile_99": 132.33,
-      "requests_per_second": 5849.16,
+      "median_time": 35,
+      "percentile_90": 48.4,
+      "percentile_95": 58.6,
+      "percentile_98": 105,
+      "percentile_99": 137,
+      "requests_per_second": 5060.79,
       "successful_requests": 10000,
       "total_requests": 10000
     },
-    "timestamp": "2025-05-11T23:52:23.142093"
+    "timestamp": "2025-05-13T03:09:40.754198"
   },
   {
     "config": "config3",
-    "endpoint": "echo",
+    "endpoint": "json",
     "metadata": {
       "base": "http://localhost:4221",
       "concurrency": 1000,
@@ -59,24 +59,24 @@
       "iterations": 10000,
       "rampup": 2
     },
-    "runs": 3,
+    "runs": 5,
     "summary": {
-      "average_time": 75.33,
+      "average_time": 87.6,
       "failed_requests": 0,
-      "median_time": 66.67,
-      "percentile_90": 98,
-      "percentile_95": 170.33,
-      "percentile_98": 230,
-      "percentile_99": 261.67,
-      "requests_per_second": 5676.27,
+      "median_time": 81.8,
+      "percentile_90": 114.4,
+      "percentile_95": 181.2,
+      "percentile_98": 255,
+      "percentile_99": 296.6,
+      "requests_per_second": 4601.2,
       "successful_requests": 10000,
       "total_requests": 10000
     },
-    "timestamp": "2025-05-11T23:52:39.837467"
+    "timestamp": "2025-05-13T03:10:14.885901"
   },
   {
     "config": "config1",
-    "endpoint": "echo",
+    "endpoint": "json",
     "metadata": {
       "base": "http://localhost:4221",
       "concurrency": 250,
@@ -84,24 +84,24 @@
       "iterations": 10000,
       "rampup": 2
     },
-    "runs": 3,
+    "runs": 5,
     "summary": {
-      "average_time": 18.33,
+      "average_time": 23.2,
       "failed_requests": 0,
-      "median_time": 17.67,
-      "percentile_90": 22.33,
-      "percentile_95": 24,
-      "percentile_98": 35.33,
-      "percentile_99": 64.33,
-      "requests_per_second": 5023.13,
+      "median_time": 22.4,
+      "percentile_90": 29.2,
+      "percentile_95": 32.2,
+      "percentile_98": 46.4,
+      "percentile_99": 76,
+      "requests_per_second": 4540.67,
       "successful_requests": 10000,
       "total_requests": 10000
     },
-    "timestamp": "2025-05-11T23:56:15.404572"
+    "timestamp": "2025-05-13T03:12:08.523097"
   },
   {
     "config": "config2",
-    "endpoint": "echo",
+    "endpoint": "json",
     "metadata": {
       "base": "http://localhost:4221",
       "concurrency": 500,
@@ -109,24 +109,24 @@
       "iterations": 10000,
       "rampup": 2
     },
-    "runs": 3,
+    "runs": 5,
     "summary": {
-      "average_time": 35.33,
+      "average_time": 42.2,
       "failed_requests": 0,
-      "median_time": 32.67,
-      "percentile_90": 44.67,
-      "percentile_95": 52.67,
-      "percentile_98": 90.67,
-      "percentile_99": 136.33,
-      "requests_per_second": 5934.9,
+      "median_time": 40,
+      "percentile_90": 55.2,
+      "percentile_95": 67.4,
+      "percentile_98": 106,
+      "percentile_99": 134.4,
+      "requests_per_second": 4672.4,
       "successful_requests": 10000,
       "total_requests": 10000
     },
-    "timestamp": "2025-05-11T23:56:31.616093"
+    "timestamp": "2025-05-13T03:12:42.483007"
   },
   {
     "config": "config3",
-    "endpoint": "echo",
+    "endpoint": "json",
     "metadata": {
       "base": "http://localhost:4221",
       "concurrency": 1000,
@@ -134,19 +134,19 @@
       "iterations": 10000,
       "rampup": 2
     },
-    "runs": 3,
+    "runs": 5,
     "summary": {
-      "average_time": 69.67,
+      "average_time": 86,
       "failed_requests": 0,
-      "median_time": 62.33,
-      "percentile_90": 86.33,
-      "percentile_95": 154,
-      "percentile_98": 226.33,
-      "percentile_99": 267,
-      "requests_per_second": 6154.48,
+      "median_time": 78,
+      "percentile_90": 132.6,
+      "percentile_95": 163.8,
+      "percentile_98": 214.6,
+      "percentile_99": 241.6,
+      "requests_per_second": 4150.3,
       "successful_requests": 10000,
       "total_requests": 10000
     },
-    "timestamp": "2025-05-11T23:56:47.914130"
+    "timestamp": "2025-05-13T03:13:18.086678"
   }
 ]

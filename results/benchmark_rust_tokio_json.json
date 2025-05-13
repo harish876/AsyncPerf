@@ -1,7 +1,7 @@
 [
   {
     "config": "config1",
-    "endpoint": "echo",
+    "endpoint": "json",
     "metadata": {
       "base": "http://localhost:4221",
       "concurrency": 250,
@@ -9,24 +9,24 @@
       "iterations": 10000,
       "rampup": 2
     },
-    "runs": 3,
+    "runs": 5,
     "summary": {
-      "average_time": 18,
+      "average_time": 24.2,
       "failed_requests": 0,
-      "median_time": 16,
-      "percentile_90": 25.33,
-      "percentile_95": 28.67,
-      "percentile_98": 40,
-      "percentile_99": 66.33,
-      "requests_per_second": 5491.51,
+      "median_time": 23,
+      "percentile_90": 33,
+      "percentile_95": 38.6,
+      "percentile_98": 52,
+      "percentile_99": 75.4,
+      "requests_per_second": 3782.78,
       "successful_requests": 10000,
       "total_requests": 10000
     },
-    "timestamp": "2025-05-11T23:22:21.676119"
+    "timestamp": "2025-05-13T03:15:37.140232"
   },
   {
     "config": "config2",
-    "endpoint": "echo",
+    "endpoint": "json",
     "metadata": {
       "base": "http://localhost:4221",
       "concurrency": 500,
@@ -34,24 +34,24 @@
       "iterations": 10000,
       "rampup": 2
     },
-    "runs": 3,
+    "runs": 5,
     "summary": {
-      "average_time": 36.67,
+      "average_time": 50,
       "failed_requests": 0,
-      "median_time": 34.67,
-      "percentile_90": 46.33,
-      "percentile_95": 52.33,
-      "percentile_98": 91.67,
-      "percentile_99": 122.67,
-      "requests_per_second": 5621.88,
+      "median_time": 49,
+      "percentile_90": 63.8,
+      "percentile_95": 74.8,
+      "percentile_98": 128.2,
+      "percentile_99": 163,
+      "requests_per_second": 3706.04,
       "successful_requests": 10000,
       "total_requests": 10000
     },
-    "timestamp": "2025-05-11T23:22:38.439381"
+    "timestamp": "2025-05-13T03:16:14.240555"
   },
   {
     "config": "config3",
-    "endpoint": "echo",
+    "endpoint": "json",
     "metadata": {
       "base": "http://localhost:4221",
       "concurrency": 1000,
@@ -59,19 +59,19 @@
       "iterations": 10000,
       "rampup": 2
     },
-    "runs": 3,
+    "runs": 5,
     "summary": {
-      "average_time": 86.67,
+      "average_time": 105.6,
       "failed_requests": 0,
-      "median_time": 77,
-      "percentile_90": 108,
-      "percentile_95": 199.33,
-      "percentile_98": 280.33,
-      "percentile_99": 313.33,
-      "requests_per_second": 4804.36,
+      "median_time": 97.2,
+      "percentile_90": 143.2,
+      "percentile_95": 213.8,
+      "percentile_98": 297.8,
+      "percentile_99": 334.4,
+      "requests_per_second": 3873.28,
       "successful_requests": 10000,
       "total_requests": 10000
     },
-    "timestamp": "2025-05-11T23:22:56.297900"
+    "timestamp": "2025-05-13T03:16:50.792406"
   }
 ]

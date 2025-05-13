@@ -126,7 +126,7 @@ void use_epoll(int server_fd) {
         case STATE_READ: {
           if (events[i].events & EPOLLIN) {
             uint8_t temp_buffer[4096];
-            ssize_t bytes_read = read(fd, temp_buffer, sizeof(temp_buffer));
+            ssize_t bytes_read = recv(fd, temp_buffer, sizeof(temp_buffer),0);
 
             if (bytes_read == 0) {
               // Connection closed by client

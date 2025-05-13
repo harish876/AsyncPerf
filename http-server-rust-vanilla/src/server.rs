@@ -22,14 +22,14 @@ pub fn use_epoll(listener: TcpListener) -> io::Result<()> {
             return Err(io::Error::last_os_error());
         }
 
-        let listener_fd = listener.as_raw_fd();
+        let server_fd = listener.as_raw_fd();
 
         let mut event = epoll_event {
             events: EPOLLIN as u32,
-            u64: listener_fd as u64,
+            u64: server_fd as u64,
         };
 
-        if epoll_ctl(epoll_fd, EPOLL_CTL_ADD, listener_fd, &mut event) == -1 {
+        if epoll_ctl(epoll_fd, EPOLL_CTL_ADD, server_fd, &mut event) == -1 {
             return Err(io::Error::last_os_error());
         }
 
@@ -49,7 +49,7 @@ pub fn use_epoll(listener: TcpListener) -> io::Result<()> {
             for i in 0..n as usize {
                 let fd = events[i].u64 as i32;
 
-                if fd == listener_fd {
+                if fd == server_fd {
                     match listener.accept() {
                         Ok((stream, _)) => {
                             let conn_fd = stream.as_raw_fd();
@@ -106,7 +106,7 @@ pub fn use_epoll(listener: TcpListener) -> io::Result<()> {
 
                     match state {
                         ConnectionState::Read { buffer, bytes_read } => {
-                            if event.events == EPOLLIN as u32 {
+                            if (event.events & (EPOLLIN as u32)) != 0 {
                                 let mut temp_buffer = [0u8; 4096];
                                 match stream.read(&mut temp_buffer) {
                                     Ok(0) => {
@@ -135,7 +135,9 @@ pub fn use_epoll(listener: TcpListener) -> io::Result<()> {
                                             };
                                         }
                                     }
-                                    Err(e) if e.kind() == ErrorKind::WouldBlock => {}
+                                    Err(e) if e.kind() == ErrorKind::WouldBlock => {
+                                        continue;
+                                    }
                                     Err(e) => {
                                         error!("Error reading from socket: {}", e);
                                         completed_fds.push(fd);
