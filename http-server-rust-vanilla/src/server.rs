@@ -7,11 +7,10 @@ use std::io::{ErrorKind, Read, Write};
 use std::{
     io,
     net::{TcpListener, TcpStream},
-    os::fd::{AsRawFd, RawFd},
+    os::fd::{AsRawFd},
 };
 
 use log::{debug, error};
-
 const MAX_EVENTS: usize = 1024;
 const FD_SETSIZE: usize = 1024;
 
@@ -41,9 +40,12 @@ pub fn use_epoll(listener: TcpListener) -> io::Result<()> {
             let n = epoll_wait(epoll_fd, events.as_mut_ptr(), MAX_EVENTS as i32, -1);
             let mut completed_fds = Vec::new();
             if n == -1 {
-                error!("Failed to wait on fd set");
-                close(epoll_fd);
-                return Err(io::Error::last_os_error());
+                // EINTR is a signal interruption, so we just continue
+                if io::Error::last_os_error().kind() == io::ErrorKind::Interrupted {
+                    continue;
+                }
+                error!("Failed to wait on fd set: {:?}", io::Error::last_os_error());
+                break;
             }
 
             for i in 0..n as usize {
@@ -74,7 +76,6 @@ pub fn use_epoll(listener: TcpListener) -> io::Result<()> {
                                 continue;
                             }
 
-                            // Insert into vector instead of HashMap
                             connections[fd_usize] = Some((
                                 stream,
                                 ConnectionState::Read {
@@ -92,7 +93,6 @@ pub fn use_epoll(listener: TcpListener) -> io::Result<()> {
                         }
                     }
                 } else {
-                    // Use vector index instead of HashMap get_mut
                     let fd_usize = fd as usize;
                     if fd_usize >= FD_SETSIZE {
                         error!("Invalid file descriptor: {}", fd);

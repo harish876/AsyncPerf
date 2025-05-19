@@ -1,0 +1,82 @@
+FROM silkeh/clang:19
+
+# Install dependencies
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    cmake \
+    git \
+    curl \
+    zip \
+    unzip \
+    tar \
+    pkg-config \
+    libssl-dev \
+    lsof \
+    linux-perf \
+    libmicrohttpd-dev \
+    --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
+# Make sure Rust is properly installed and available in PATH
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+ENV PATH="/root/.cargo/bin:${PATH}"
+RUN clang --version
+RUN perf --version
+
+# Verify Rust installation
+RUN rustc --version && cargo --version
+
+# Install vcpkg
+WORKDIR /opt
+RUN git clone https://github.com/Microsoft/vcpkg.git && \
+    cd vcpkg && \
+    ./bootstrap-vcpkg.sh -disableMetrics && \
+    ./vcpkg integrate install
+
+# Install nperf
+# WORKDIR /opt
+# RUN git clone https://github.com/harish876/not-perf.git && \
+#     cd not-perf/cli && \
+#     cargo build --release && \
+#     mv ../target/release/nperf /usr/local/bin
+
+# Verify nperf installation
+# RUN which nperf && \
+#     ls -la /usr/local/bin/nperf && \
+#     echo "Running nperf --help..." && \
+#     nperf --help || echo "nperf installation failed"
+
+# Set environment variable for vcpkg
+ENV VCPKG_ROOT=/opt/vcpkg
+
+# Set working directory
+WORKDIR /app
+
+# Copy your C server code. TODO add excludes
+COPY ./http-server-c-httpd .
+
+# Expose the server port
+EXPOSE 4221
+
+# Make the http-server script executable
+RUN chmod +x ./scripts/http-server.sh
+RUN chmod +x ./scripts/compile.sh
+
+RUN ./scripts/compile.sh
+
+# Set a default profiling duration as an environment variable
+ENV PROFILING_DURATION=30
+
+# Set the entrypoint to your http-server script 
+ENTRYPOINT ["/bin/bash", "-c", "\
+  mkdir -p /app/results && \
+  echo \"Starting the server...\" && \
+  ./build/http_server_c-httpd & \
+  SERVER_PID=$! && \
+  echo \"Server started with PID $SERVER_PID\" && \
+  echo \"Starting profiling for $PROFILING_DURATION seconds...\" && \
+  perf record -o /app/results/perf_profile_c_third_party.data -- sleep $PROFILING_DURATION && \
+  echo \"Profiling completed. Stopping the server...\" && \
+  kill -15 $SERVER_PID && \
+  wait $SERVER_PID \
+"]

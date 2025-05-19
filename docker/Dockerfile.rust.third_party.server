@@ -1,0 +1,66 @@
+FROM silkeh/clang:19
+
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    cmake \
+    git \
+    curl \
+    zip \
+    unzip \
+    tar \
+    pkg-config \
+    libssl-dev \
+    lsof \
+    linux-perf \
+    --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
+# Make sure Rust is properly installed and available in PATH
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+ENV PATH="/root/.cargo/bin:${PATH}"
+RUN clang --version
+RUN perf --version
+
+# Verify Rust installation
+RUN rustc --version && cargo --version
+# Set working directory
+# WORKDIR /opt
+# RUN git clone https://github.com/harish876/not-perf.git && \
+#     cd not-perf/cli && \
+#     cargo build --release && \
+#     mv ../target/release/nperf /usr/local/bin
+
+# Verify nperf installation
+# RUN which nperf && \
+#     ls -la /usr/local/bin/nperf && \
+#     echo "Running nperf --help..." && \
+#     nperf --help || echo "nperf installation failed"
+
+
+WORKDIR /app
+
+# Copy your Rust server code
+COPY ./http-server-rust-tokio .
+
+# Expose the server port
+EXPOSE 4221
+
+# Compile the server
+RUN cargo build --release
+
+# Set a default profiling duration as an environment variable
+ENV PROFILING_DURATION=30
+
+# Run the server with profiling
+ENTRYPOINT ["/bin/bash", "-c", "\
+  mkdir -p /results && \
+  echo \"Starting the server...\" && \
+  ./target/release/http_server_rust-tokio & \
+  SERVER_PID=$! && \
+  echo \"Server started with PID $SERVER_PID\" && \
+  echo \"Starting profiling for $PROFILING_DURATION seconds...\" && \
+  perf record -o /results/perf_profile_rust_third_party.data -- sleep $PROFILING_DURATION && \
+  echo \"Profiling completed. Stopping the server...\" && \
+  kill -15 $SERVER_PID && \
+  wait $SERVER_PID \
+"]

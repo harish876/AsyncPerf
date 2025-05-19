@@ -57,12 +57,13 @@ docker build -t http-server/c -f ./docker/Dockerfile.c.server .
 
 ### Run C Server
 ```
-docker run --cpuset-cpus="0" \
-  --privileged \
-  --security-opt seccomp=unconfined \
-  -p 4221:4221 \
-  -v $(pwd)/results:/app/results \
-  http-server/c 
+   docker run --cpuset-cpus="0" \
+     --privileged \
+     --security-opt seccomp=unconfined \
+     -p 4221:4221 \
+     -v $(pwd)/results:/app/results \
+     -e PROFILING_DURATION=120 \
+     http-server/c
 ```
 --------------------------------------
 
@@ -79,6 +80,7 @@ docker run --cpuset-cpus="0" \
   --security-opt seccomp=unconfined \
   -p 4221:4221 \
   -v $(pwd)/results:/app/results \
+  -e PROFILING_DURATION=120 \
   http-server/rust 
 ```
 

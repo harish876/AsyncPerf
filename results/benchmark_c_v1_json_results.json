@@ -1,0 +1,77 @@
+[
+  {
+    "config": "config1",
+    "endpoint": "json",
+    "metadata": {
+      "base": "http://localhost:4221",
+      "concurrency": 250,
+      "filename": "config1.yml",
+      "iterations": 10000,
+      "rampup": 2
+    },
+    "runs": 3,
+    "summary": {
+      "average_time": 22.33,
+      "failed_requests": 0,
+      "median_time": 20.67,
+      "percentile_90": 28.33,
+      "percentile_95": 34,
+      "percentile_98": 50.67,
+      "percentile_99": 68,
+      "requests_per_second": 4544.88,
+      "successful_requests": 10000,
+      "total_requests": 10000
+    },
+    "timestamp": "2025-05-19T01:53:10.371355"
+  },
+  {
+    "config": "config2",
+    "endpoint": "json",
+    "metadata": {
+      "base": "http://localhost:4221",
+      "concurrency": 500,
+      "filename": "config2.yml",
+      "iterations": 10000,
+      "rampup": 2
+    },
+    "runs": 3,
+    "summary": {
+      "average_time": 47.33,
+      "failed_requests": 0,
+      "median_time": 44,
+      "percentile_90": 60.67,
+      "percentile_95": 72.33,
+      "percentile_98": 135.33,
+      "percentile_99": 177,
+      "requests_per_second": 4385.01,
+      "successful_requests": 10000,
+      "total_requests": 10000
+    },
+    "timestamp": "2025-05-19T01:53:29.320168"
+  },
+  {
+    "config": "config3",
+    "endpoint": "json",
+    "metadata": {
+      "base": "http://localhost:4221",
+      "concurrency": 1000,
+      "filename": "config3.yml",
+      "iterations": 10000,
+      "rampup": 2
+    },
+    "runs": 3,
+    "summary": {
+      "average_time": 99.33,
+      "failed_requests": 0,
+      "median_time": 89,
+      "percentile_90": 133.33,
+      "percentile_95": 214,
+      "percentile_98": 286,
+      "percentile_99": 327.33,
+      "requests_per_second": 4328.6,
+      "successful_requests": 10000,
+      "total_requests": 10000
+    },
+    "timestamp": "2025-05-19T01:53:48.356715"
+  }
+]

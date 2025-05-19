@@ -63,6 +63,7 @@ void use_epoll(int server_fd) {
     int completed_count = 0;
 
     if (n == -1) {
+      // EINTR is a signal interruption, so we just continue
       if (errno == EINTR) {
         continue;
       }

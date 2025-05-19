@@ -7,6 +7,8 @@ file(GLOB_RECURSE LIB_SOURCE_FILES lib/*.c lib/*.h)
 
 set(CMAKE_CXX_STANDARD 23) # Correctly set the C++ standards
 set(CMAKE_C_STANDARD 11) # Correctly set the C standard
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3 -ggdb")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O3 -ggdb")
 
 # Add vcpkg toolchain file
 if(DEFINED ENV{VCPKG_ROOT})
