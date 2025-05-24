@@ -45,7 +45,7 @@ void use_epoll(int server_fd) {
     return;
   }
 
-  if (set_non_blocking_with_rust_settings(server_fd) < 0) {
+  if (set_non_blocking(server_fd) < 0) {
     LOG_ERROR("Failed to set server socket to non-blocking mode");
     close(epoll_fd);
     return;
@@ -98,7 +98,7 @@ void use_epoll(int server_fd) {
           }
         }
 
-        if (set_non_blocking_with_rust_settings(client_fd) < 0) {
+        if (set_non_blocking(client_fd) < 0) {
           LOG_ERROR("Failed to set client socket to non-blocking mode");
           close(client_fd);
           continue;

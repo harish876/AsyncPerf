@@ -21,6 +21,8 @@ pub fn use_epoll(listener: TcpListener) -> io::Result<()> {
             return Err(io::Error::last_os_error());
         }
 
+        listener.set_nonblocking(true)?;
+
         let server_fd = listener.as_raw_fd();
 
         let mut event = epoll_event {
@@ -54,8 +56,8 @@ pub fn use_epoll(listener: TcpListener) -> io::Result<()> {
                 if fd == server_fd {
                     match listener.accept() {
                         Ok((stream, _)) => {
-                            let conn_fd = stream.as_raw_fd();
                             stream.set_nonblocking(true)?;
+                            let conn_fd = stream.as_raw_fd();
 
                             let mut event = epoll_event {
                                 events: EPOLLIN as u32 | EPOLLOUT as u32,

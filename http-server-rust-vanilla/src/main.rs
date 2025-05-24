@@ -9,7 +9,6 @@ fn main() -> std::io::Result<()> {
     Builder::new().filter_level(LevelFilter::Info).init();
 
     info!("Running server with epoll - single threaded");
-    listener.set_nonblocking(true)?;
-    let _ = server::use_epoll(listener.try_clone().unwrap());
+    let _ = server::use_epoll(listener);
     Ok(())
 }
