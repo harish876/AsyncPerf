@@ -50,7 +50,7 @@ int main(int argc, char *argv[]) {
 
   LOG_INFO("Running server with epoll - single threaded");
 
-  set_non_blocking(server_fd);
+  set_non_blocking_with_rust_settings(server_fd);
   use_epoll(server_fd);
 
   close(server_fd);

@@ -29,5 +29,5 @@ typedef struct {
 
 void use_epoll(int server_fd);
 int set_non_blocking(int sockfd);
-
+int set_non_blocking_with_rust_settings(int sockfd);
 #endif // SERVER_MODES_H
