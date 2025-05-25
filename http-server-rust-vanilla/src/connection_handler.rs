@@ -26,7 +26,6 @@ pub enum ConnectionState {
         response: Vec<u8>,
         bytes_written: usize,
     },
-    Flush,
 }
 
 // Helper function to find the end of an HTTP request (double CRLF)
