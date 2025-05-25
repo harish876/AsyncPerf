@@ -256,7 +256,7 @@ void use_epoll(int server_fd) {
 
           if (client_fd == -1) {
             if (errno == EAGAIN || errno == EWOULDBLOCK) {
-              break; // No more connections to accept
+              break;
             } else {
               LOG_ERROR("accept failed: %s", strerror(errno));
               break;
@@ -301,7 +301,6 @@ void use_epoll(int server_fd) {
       }
     }
 
-    // Clean up completed connections
     for (int i = 0; i < completed_count; i++) {
       int fd = completed_fds[i];
       struct epoll_event dummy_event = {0};
