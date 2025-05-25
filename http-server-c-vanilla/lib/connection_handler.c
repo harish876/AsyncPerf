@@ -240,9 +240,6 @@ void connection_state_free(ConnectionState *state) {
     }
     break;
 
-  case STATE_FLUSH:
-    // No additional memory to free in FLUSH state
-    break;
   }
 
   // Free the state structure itself
