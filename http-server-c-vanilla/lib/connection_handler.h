@@ -15,7 +15,7 @@ typedef struct {
   size_t body_length;
 } request_info;
 
-typedef enum { STATE_READ, STATE_WRITE, STATE_FLUSH } StateType;
+typedef enum { STATE_READ, STATE_WRITE } StateType;
 
 // Tagged union similar to Rust's enum
 typedef struct {
