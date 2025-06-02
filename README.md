@@ -2,6 +2,25 @@
 
 A performance comparison between C and Rust HTTP servers using epoll for async I/O.
 
+## Table of Contents
+- [Implementation Details](#implementation-details)
+  - [Server Architecture](#server-architecture)
+  - [Key Features](#key-features)
+  - [Implementation References](#implementation-references)
+- [Setup Instructions](#setup-instructions)
+  - [Prerequisites](#prerequisites)
+  - [Server Setup](#server-setup)
+    - [C Server](#c-server)
+    - [Rust Server](#rust-server)
+  - [Client Setup](#client-setup)
+- [Benchmarking](#benchmarking)
+  - [Configuration](#configuration)
+  - [Analysis Tools](#analysis-tools)
+- [Results](#results)
+- [Known Issues](#known-issues)
+- [Next Steps](#next-steps)
+- [TODOS](#todos)
+
 ## Implementation Details
 
 ### Server Architecture
@@ -122,6 +141,34 @@ python3 scripts/drill/diff.py ./results/benchmark_c_json_results.json ./results/
 
 ## Results
 
+### Strace Stuff
+
+#### Strace Logs
+- [C Server Strace Log](/results/c_strace.log)
+- [Rust Server Strace Log](/results/rust_strace.log)
+- [Strace Comparison Analysis](/results/strace_diff.md)
+
+#### Key Findings
+1. **Connection Handling**:
+   - C uses `accept()` with manual non-blocking setup
+   - Rust uses `accept4()` with `SOCK_CLOEXEC` for automatic fd cleanup
+
+2. **Epoll Modes**:
+   - C: Edge-triggered (`EPOLLET`)
+   - Rust: Level-triggered
+
+3. **Write Operations**:
+   - C: `write()`
+   - Rust: `sendto()` with `MSG_NOSIGNAL`
+
+4. **Non-blocking Setup**:
+   - C: `fcntl(F_SETFL, O_NONBLOCK)`
+   - Rust: `ioctl(FIONBIO)`
+
+For detailed analysis of system calls and their implications, see [Strace Comparison Analysis](/results/strace_diff.md).
+
+
+### Graphs
 ![Client Comparison](/results/json/all_metrics_comparison.png)
 *Figure: 4-in-1 visualization showing key performance metrics comparing C and Rust implementations*
 
@@ -152,3 +199,5 @@ python3 scripts/drill/diff.py ./results/benchmark_c_json_results.json ./results/
  - Clang/LLVM 1.61
  - ```RelWithDebInfo	-O2 -g -DNDEBUG	Good     optimization with debug info```
  - 10 runs, error bars, without docker container, disabling runtime checks, alex's microbenchmarks
+ - strace, ntrace
+ - list of questions

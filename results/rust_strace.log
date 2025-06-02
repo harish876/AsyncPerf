@@ -1,0 +1,117 @@
+1548350 execve("./target/release/http_server_rust", ["./target/release/http_server_rus"...], 0x7fff16936d58 /* 14 vars */) = 0
+1548350 brk(NULL)                       = 0x5646db3c0000
+1548350 arch_prctl(0x3001 /* ARCH_??? */, 0x7ffdda545960) = -1 EINVAL (Invalid argument)
+1548350 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f498c2d2000
+1548350 access("/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory)
+1548350 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+1548350 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=30792, ...}, AT_EMPTY_PATH) = 0
+1548350 mmap(NULL, 30792, PROT_READ, MAP_PRIVATE, 3, 0) = 0x7f498c2ca000
+1548350 close(3)                        = 0
+1548350 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libgcc_s.so.1", O_RDONLY|O_CLOEXEC) = 3
+1548350 read(3, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 832) = 832
+1548350 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=125488, ...}, AT_EMPTY_PATH) = 0
+1548350 mmap(NULL, 127720, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x7f498c2aa000
+1548350 mmap(0x7f498c2ad000, 94208, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x3000) = 0x7f498c2ad000
+1548350 mmap(0x7f498c2c4000, 16384, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1a000) = 0x7f498c2c4000
+1548350 mmap(0x7f498c2c8000, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1d000) = 0x7f498c2c8000
+1548350 close(3)                        = 0
+1548350 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+1548350 read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P\237\2\0\0\0\0\0"..., 832) = 832
+1548350 pread64(3, "\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0"..., 784, 64) = 784
+1548350 pread64(3, "\4\0\0\0 \0\0\0\5\0\0\0GNU\0\2\0\0\300\4\0\0\0\3\0\0\0\0\0\0\0"..., 48, 848) = 48
+1548350 pread64(3, "\4\0\0\0\24\0\0\0\3\0\0\0GNU\0\325\31p\226\367\t\200\30)\261\30\257\33|\366c"..., 68, 896) = 68
+1548350 newfstatat(3, "", {st_mode=S_IFREG|0755, st_size=2220400, ...}, AT_EMPTY_PATH) = 0
+1548350 pread64(3, "\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0"..., 784, 64) = 784
+1548350 mmap(NULL, 2264656, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x7f498c081000
+1548350 mprotect(0x7f498c0a9000, 2023424, PROT_NONE) = 0
+1548350 mmap(0x7f498c0a9000, 1658880, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x28000) = 0x7f498c0a9000
+1548350 mmap(0x7f498c23e000, 360448, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1bd000) = 0x7f498c23e000
+1548350 mmap(0x7f498c297000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x215000) = 0x7f498c297000
+1548350 mmap(0x7f498c29d000, 52816, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x7f498c29d000
+1548350 close(3)                        = 0
+1548350 mmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f498c07e000
+1548350 arch_prctl(ARCH_SET_FS, 0x7f498c07e7c0) = 0
+1548350 set_tid_address(0x7f498c07ea90) = 1548350
+1548350 set_robust_list(0x7f498c07eaa0, 24) = 0
+1548350 rseq(0x7f498c07f160, 0x20, 0, 0x53053053) = 0
+1548350 mprotect(0x7f498c297000, 16384, PROT_READ) = 0
+1548350 mprotect(0x7f498c2c8000, 4096, PROT_READ) = 0
+1548350 mprotect(0x56469d6c9000, 24576, PROT_READ) = 0
+1548350 mprotect(0x7f498c30c000, 8192, PROT_READ) = 0
+1548350 prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+1548350 munmap(0x7f498c2ca000, 30792)   = 0
+1548350 poll([{fd=0, events=0}, {fd=1, events=0}, {fd=2, events=0}], 3, 0) = 0 (Timeout)
+1548350 rt_sigaction(SIGPIPE, {sa_handler=SIG_IGN, sa_mask=[PIPE], sa_flags=SA_RESTORER|SA_RESTART, sa_restorer=0x7f498c0c3520}, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0
+1548350 getrandom("\x3f\x17\x4d\xd1\xf8\xb3\xe4\x6a", 8, GRND_NONBLOCK) = 8
+1548350 brk(NULL)                       = 0x5646db3c0000
+1548350 brk(0x5646db3e1000)             = 0x5646db3e1000
+1548350 openat(AT_FDCWD, "/proc/self/maps", O_RDONLY|O_CLOEXEC) = 3
+1548350 prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+1548350 newfstatat(3, "", {st_mode=S_IFREG|0444, st_size=0, ...}, AT_EMPTY_PATH) = 0
+1548350 read(3, "56469d639000-56469d642000 r--p 0"..., 1024) = 1024
+1548350 read(3, "                      /usr/lib/x"..., 1024) = 1024
+1548350 read(3, "p 0001e000 fc:01 3597           "..., 1024) = 1024
+1548350 close(3)                        = 0
+1548350 sched_getaffinity(1548350, 32, [0]) = 8
+1548350 rt_sigaction(SIGSEGV, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0
+1548350 sigaltstack(NULL, {ss_sp=NULL, ss_flags=SS_DISABLE, ss_size=0}) = 0
+1548350 mmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x7f498c2cf000
+1548350 mprotect(0x7f498c2cf000, 4096, PROT_NONE) = 0
+1548350 sigaltstack({ss_sp=0x7f498c2d0000, ss_flags=0, ss_size=8192}, NULL) = 0
+1548350 rt_sigaction(SIGSEGV, {sa_handler=0x56469d684430, sa_mask=[], sa_flags=SA_RESTORER|SA_ONSTACK|SA_SIGINFO, sa_restorer=0x7f498c0c3520}, NULL, 8) = 0
+1548350 rt_sigaction(SIGBUS, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0
+1548350 rt_sigaction(SIGBUS, {sa_handler=0x56469d684430, sa_mask=[], sa_flags=SA_RESTORER|SA_ONSTACK|SA_SIGINFO, sa_restorer=0x7f498c0c3520}, NULL, 8) = 0
+1548350 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_IP) = 3
+1548350 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
+1548350 bind(3, {sa_family=AF_INET, sin_port=htons(4221), sin_addr=inet_addr("0.0.0.0")}, 16) = 0
+1548350 listen(3, 128)                  = 0
+1548350 ioctl(2, TCGETS, {B38400 opost isig icanon echo ...}) = 0
+1548350 write(2, "\33[0m\33[38;5;8m[\33[0m2025-06-02T20:"..., 137) = 137
+1548350 epoll_create1(0)                = 4
+1548350 ioctl(3, FIONBIO, [1])          = 0
+1548350 epoll_ctl(4, EPOLL_CTL_ADD, 3, {events=EPOLLIN, data={u32=3, u64=3}}) = 0
+1548350 getrandom("\x9d\x64\xe2\xb6\xde\x42\xee\xc6\x8b\x93\x96\xb6\xc6\xe1\xc1\xd1", 16, GRND_INSECURE) = 16
+1548350 epoll_wait(4, [{events=EPOLLIN, data={u32=3, u64=3}}], 1024, -1) = 1
+1548350 accept4(3, {sa_family=AF_INET, sin_port=htons(51065), sin_addr=inet_addr("168.150.55.37")}, [128 => 16], SOCK_CLOEXEC) = 5
+1548350 ioctl(5, FIONBIO, [1])          = 0
+1548350 epoll_ctl(4, EPOLL_CTL_ADD, 5, {events=EPOLLIN, data={u32=5, u64=5}}) = 0
+1548350 accept4(3, 0x7ffdda5454b0, [128], SOCK_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+1548350 epoll_wait(4, [{events=EPOLLIN, data={u32=5, u64=5}}], 1024, -1) = 1
+1548350 recvfrom(5, "POST /json HTTP/1.1\r\nContent-Typ"..., 4096, 0, NULL, NULL) = 327
+1548350 epoll_ctl(4, EPOLL_CTL_MOD, 5, {events=EPOLLOUT, data={u32=5, u64=5}}) = 0
+1548350 epoll_wait(4, [{events=EPOLLOUT, data={u32=5, u64=5}}], 1024, -1) = 1
+1548350 sendto(5, "HTTP/1.1 200 OK\r\nContent-Type: a"..., 97, MSG_NOSIGNAL, NULL, 0) = 97
+1548350 epoll_ctl(4, EPOLL_CTL_MOD, 5, {events=EPOLLIN, data={u32=5, u64=5}}) = 0
+1548350 epoll_wait(4, [{events=EPOLLIN, data={u32=5, u64=5}}], 1024, -1) = 1
+1548350 recvfrom(5, "POST /json HTTP/1.1\r\nContent-Typ"..., 4096, 0, NULL, NULL) = 327
+1548350 epoll_ctl(4, EPOLL_CTL_MOD, 5, {events=EPOLLOUT, data={u32=5, u64=5}}) = 0
+1548350 epoll_wait(4, [{events=EPOLLOUT, data={u32=5, u64=5}}], 1024, -1) = 1
+1548350 sendto(5, "HTTP/1.1 200 OK\r\nContent-Type: a"..., 97, MSG_NOSIGNAL, NULL, 0) = 97
+1548350 epoll_ctl(4, EPOLL_CTL_MOD, 5, {events=EPOLLIN, data={u32=5, u64=5}}) = 0
+1548350 epoll_wait(4, [{events=EPOLLIN, data={u32=5, u64=5}}], 1024, -1) = 1
+1548350 recvfrom(5, "POST /json HTTP/1.1\r\nContent-Typ"..., 4096, 0, NULL, NULL) = 327
+1548350 epoll_ctl(4, EPOLL_CTL_MOD, 5, {events=EPOLLOUT, data={u32=5, u64=5}}) = 0
+1548350 epoll_wait(4, [{events=EPOLLOUT, data={u32=5, u64=5}}], 1024, -1) = 1
+1548350 sendto(5, "HTTP/1.1 200 OK\r\nContent-Type: a"..., 97, MSG_NOSIGNAL, NULL, 0) = 97
+1548350 epoll_ctl(4, EPOLL_CTL_MOD, 5, {events=EPOLLIN, data={u32=5, u64=5}}) = 0
+1548350 epoll_wait(4, [{events=EPOLLIN, data={u32=5, u64=5}}], 1024, -1) = 1
+1548350 recvfrom(5, "GET /echo/hello HTTP/1.1\r\nUser-A"..., 4096, 0, NULL, NULL) = 241
+1548350 epoll_ctl(4, EPOLL_CTL_MOD, 5, {events=EPOLLOUT, data={u32=5, u64=5}}) = 0
+1548350 epoll_wait(4, [{events=EPOLLOUT, data={u32=5, u64=5}}], 1024, -1) = 1
+1548350 sendto(5, "HTTP/1.1 200 OK\r\nContent-Type: t"..., 69, MSG_NOSIGNAL, NULL, 0) = 69
+1548350 epoll_ctl(4, EPOLL_CTL_MOD, 5, {events=EPOLLIN, data={u32=5, u64=5}}) = 0
+1548350 epoll_wait(4, [{events=EPOLLIN, data={u32=5, u64=5}}], 1024, -1) = 1
+1548350 recvfrom(5, "POST /json HTTP/1.1\r\nContent-Typ"..., 4096, 0, NULL, NULL) = 327
+1548350 epoll_ctl(4, EPOLL_CTL_MOD, 5, {events=EPOLLOUT, data={u32=5, u64=5}}) = 0
+1548350 epoll_wait(4, [{events=EPOLLOUT, data={u32=5, u64=5}}], 1024, -1) = 1
+1548350 sendto(5, "HTTP/1.1 200 OK\r\nContent-Type: a"..., 97, MSG_NOSIGNAL, NULL, 0) = 97
+1548350 epoll_ctl(4, EPOLL_CTL_MOD, 5, {events=EPOLLIN, data={u32=5, u64=5}}) = 0
+1548350 epoll_wait(4, [{events=EPOLLIN, data={u32=5, u64=5}}], 1024, -1) = 1
+1548350 recvfrom(5, "GET /echo/hello HTTP/1.1\r\nUser-A"..., 4096, 0, NULL, NULL) = 241
+1548350 epoll_ctl(4, EPOLL_CTL_MOD, 5, {events=EPOLLOUT, data={u32=5, u64=5}}) = 0
+1548350 epoll_wait(4, [{events=EPOLLOUT, data={u32=5, u64=5}}], 1024, -1) = 1
+1548350 sendto(5, "HTTP/1.1 200 OK\r\nContent-Type: t"..., 69, MSG_NOSIGNAL, NULL, 0) = 69
+1548350 epoll_ctl(4, EPOLL_CTL_MOD, 5, {events=EPOLLIN, data={u32=5, u64=5}}) = 0
+1548350 epoll_wait(4, 0x5646db3c0e10, 1024, -1) = -1 EINTR (Interrupted system call)
+1548350 --- SIGINT {si_signo=SIGINT, si_code=SI_KERNEL} ---
+1548350 +++ killed by SIGINT +++

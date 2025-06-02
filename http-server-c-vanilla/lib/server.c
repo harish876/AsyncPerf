@@ -29,6 +29,15 @@ int set_non_blocking(int fd) {
   return 0;
 }
 
+//Todo: Rust still uses this. C implementation is not working.
+int set_non_blocking_with_rust_settings(int fd) {
+  if (ioctl(fd, FIONBIO, 1) == -1) {
+    LOG_ERROR("ioctl FIONBIO failed: %s", strerror(errno));
+    return -1;
+  }
+  return 0;
+}
+
 // Returns 1 if connection should be closed, 0 otherwise
 int handle_connection_event(int epoll_fd, int fd, ConnectionState *state, struct epoll_event *event) {
   switch (state->type) {
