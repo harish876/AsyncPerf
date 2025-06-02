@@ -1,3 +1,4 @@
+#define _GNU_SOURCE
 #include "server.h"
 #include "connection_handler.h"
 #include "logging.c"
@@ -12,7 +13,7 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
-#define MAX_EVENTS 1024
+#define MAX_EVENTS 4096 // we use a hash map in rust, so we dont know the size of that
 
 int set_non_blocking(int fd) {
   int flags = fcntl(fd, F_GETFL, 0);
@@ -259,9 +260,11 @@ void use_epoll(int server_fd) {
         while (1) {
           struct sockaddr_in client_addr;
           socklen_t client_addr_len = sizeof(client_addr);
-
           int client_fd = accept(server_fd, (struct sockaddr *)&client_addr,
                                &client_addr_len);
+
+          // int client_fd = accept4(server_fd, (struct sockaddr *)&client_addr,
+          //                      &client_addr_len, SOCK_CLOEXEC);
 
           if (client_fd == -1) {
             if (errno == EAGAIN || errno == EWOULDBLOCK) {

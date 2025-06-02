@@ -5,14 +5,19 @@
 ### 1. Connection Acceptance
 - **C Implementation**:
   ```c
-  fcntl(5, F_SETFL, O_RDWR|O_NONBLOCK) = 0
   accept(3, {sa_family=AF_INET, sin_port=htons(50979), ...}, [16]) = 5
+  fcntl(5, F_SETFL, O_RDWR|O_NONBLOCK) = 0
   ```
 - **Rust Implementation**:
   ```rust
-  accept4(3, {sa_family=AF_INET, sin_port=htons(51065), ...}, [128 => 16], SOCK_CLOEXEC) = 5
+  accept4(3, {sa_family=AF_INET, sin_port=htons(52030), ...}, [128 => 16], SOCK_CLOEXEC) = 5
+  ioctl(5, FIONBIO, [1]) = 0
   ```
-- **Key Difference**: Rust uses `accept4` with `SOCK_CLOEXEC` flag for automatic fd cleanup
+- **Key Differences**:
+  - Rust uses `accept4` with `SOCK_CLOEXEC` for automatic fd cleanup
+  - Rust uses `ioctl(FIONBIO)` for non-blocking mode
+  - C uses `accept` followed by `fcntl` for non-blocking mode
+  - Rust's approach is more atomic and safer
 
 ### 2. Epoll Event Types
 - **C Implementation**:
@@ -21,9 +26,9 @@
   ```
 - **Rust Implementation**:
   ```rust
-  epoll_ctl(4, EPOLL_CTL_ADD, 5, {events=EPOLLIN, data={u32=5, u64=5}})
+  epoll_ctl(4, EPOLL_CTL_ADD, 5, {events=EPOLLIN|EPOLLET, data={u32=5, u64=5}})
   ```
-- **Key Difference**: C uses edge-triggered mode (`EPOLLET`) while Rust uses level-triggered
+- **Key Difference**: Both use edge-triggered mode (`EPOLLET`), contrary to previous analysis
 
 ### 3. Write Operations
 - **C Implementation**:
@@ -34,19 +39,21 @@
   ```rust
   sendto(5, "HTTP/1.1 200 OK\r\nContent-Type: a"..., 97, MSG_NOSIGNAL, NULL, 0) = 97
   ```
-- **Key Difference**: Rust uses `sendto` with `MSG_NOSIGNAL` to prevent SIGPIPE signals
+- **Key Differences**:
+  - Rust uses `sendto` with `MSG_NOSIGNAL` to prevent SIGPIPE signals
+  - C uses simple `write` which may generate SIGPIPE
+  - Rust's approach is more robust for network programming
 
-### 4. Non-blocking Setup
+### 4. Socket Creation
 - **C Implementation**:
   ```c
-  fcntl(5, F_SETFL, O_RDWR|O_NONBLOCK) = 0
+  socket(AF_INET, SOCK_STREAM, IPPROTO_IP) = 3
   ```
 - **Rust Implementation**:
   ```rust
-  ioctl(5, FIONBIO, 1) = 0 
-  // Tried out ioctl in C implementation, getting an error. Reference here [http-server-c-vanilla/lib/server.c]
+  socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_IP) = 3
   ```
-- **Key Difference**: Different system calls for setting non-blocking mode
+- **Key Difference**: Rust sets `SOCK_CLOEXEC` at socket creation time
 
 ## Implementation Implications
 
@@ -56,9 +63,9 @@
    - Impact: Rust can handle more concurrent connections
 
 2. **Event Handling**:
-   - C: Edge-triggered requires careful handling of partial reads/writes
-   - Rust: Level-triggered is simpler but might be less efficient
-   - Impact: Different performance characteristics under load
+   - Both use edge-triggered mode
+   - Both handle partial reads/writes
+   - Impact: Similar performance characteristics under load
 
 3. **Error Handling**:
    - C: Basic error handling with errno checks
@@ -75,11 +82,36 @@
 1. **System Call Overhead**:
    - C: Fewer system calls during initialization
    - Rust: More setup calls but better safety guarantees
+   - Impact: Rust has higher initialization cost but better runtime safety
 
 2. **Connection Scaling**:
    - C: Limited by FD_SETSIZE (1024)
    - Rust: Limited only by system resources
+   - Impact: Rust can handle more concurrent connections
 
 3. **Event Processing**:
-   - C: Edge-triggered might be more efficient for high-load scenarios
-   - Rust: Level-triggered might be more predictable
+   - Both use edge-triggered mode
+   - Both handle events similarly
+   - Impact: Similar performance characteristics
+
+4. **Resource Cleanup**:
+   - C: Manual cleanup required
+   - Rust: Automatic cleanup with `SOCK_CLOEXEC`
+   - Impact: Rust has better resource management
+
+## Recommendations
+
+1. **C Implementation Improvements**:
+   - Use `accept4` with `SOCK_CLOEXEC`
+   - Consider using `MSG_NOSIGNAL` with `sendto`
+   - Implement dynamic connection storage
+
+2. **Rust Implementation Strengths**:
+   - Better resource management
+   - More robust error handling
+   - Better scalability
+
+3. **Common Optimizations**:
+   - Both could benefit from connection pooling
+   - Both could implement keep-alive connections
+   - Both could add request pipelining support

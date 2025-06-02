@@ -30,14 +30,14 @@ fn is_writable(event: &epoll_event) -> bool {
 
 fn readable_event(key: u64) -> libc::epoll_event {
     libc::epoll_event {
-        events: libc::EPOLLIN as u32,
+        events: libc::EPOLLIN as u32 | libc::EPOLLET as u32,
         u64: key,
     }
 }
 
 fn writable_event(key: u64) -> libc::epoll_event {
     libc::epoll_event {
-        events: libc::EPOLLOUT as u32,
+        events: libc::EPOLLOUT as u32 | libc::EPOLLET as u32,
         u64: key,
     }
 }
