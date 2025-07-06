@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.ticker import FuncFormatter
 from datetime import datetime
+import statistics
 
 def load_benchmark_file(filename):
     """Load a benchmark JSON file"""
@@ -122,25 +123,61 @@ def get_config_concurrency(config_data):
         return config_data['metadata']['concurrency']
     return 0
 
+def calculate_error_bars(values):
+    """Calculate standard error of the mean for error bars"""
+    if not values or len(values) <= 1:
+        return 0.0
+    
+    mean_val = sum(values) / len(values)
+    variance = sum((x - mean_val) ** 2 for x in values) / (len(values) - 1)
+    std_dev = variance ** 0.5
+    std_error = std_dev / (len(values) ** 0.5)
+    
+    return std_error
+
+def get_metric_value_and_error(entry, metric_name):
+    """Extract metric value and error bar from entry"""
+    if not entry or 'summary' not in entry:
+        return 0, 0
+    
+    metric_data = entry['summary'].get(metric_name)
+    if not metric_data:
+        return 0, 0
+    
+    # Handle both old format (single value) and new format (dict with average and values)
+    if isinstance(metric_data, dict):
+        # New format with individual values
+        average = metric_data.get('average', 0)
+        values = metric_data.get('values', [])
+        error = calculate_error_bars(values)
+        return average, error
+    else:
+        # Old format - single value, no error bar
+        return metric_data, 0
+
 def plot_enhanced_bar_comparison(organized_data, metric_name, file1_name, file2_name, output_file=None):
     """Generate an enhanced bar chart comparison for a specific metric"""
     configs = list(organized_data.keys())
     configs.sort()  # Sort configs to ensure consistent order
     
-    # Extract metric values and concurrency
+    # Extract metric values, error bars, and concurrency
     metric_values1 = []
     metric_values2 = []
+    error_bars1 = []
+    error_bars2 = []
     concurrency_values = []
     
     for config in configs:
         entry1 = organized_data[config]['file1']
         entry2 = organized_data[config]['file2']
         
-        val1 = entry1['summary'].get(metric_name, 0) if entry1 else 0
-        val2 = entry2['summary'].get(metric_name, 0) if entry2 else 0
+        val1, err1 = get_metric_value_and_error(entry1, metric_name)
+        val2, err2 = get_metric_value_and_error(entry2, metric_name)
         
         metric_values1.append(val1)
         metric_values2.append(val2)
+        error_bars1.append(err1)
+        error_bars2.append(err2)
         
         # Get concurrency value (should be the same for both entries)
         if entry1:
@@ -162,9 +199,11 @@ def plot_enhanced_bar_comparison(organized_data, metric_name, file1_name, file2_
     # Create plot
     fig, ax = plt.subplots(figsize=(14, 8))
     
-    # Plot bars
-    bars1 = ax.bar(x - width/2, metric_values1, width, label=file1_name)
-    bars2 = ax.bar(x + width/2, metric_values2, width, label=file2_name)
+    # Plot bars with error bars
+    bars1 = ax.bar(x - width/2, metric_values1, width, label=file1_name, 
+                   yerr=error_bars1, capsize=5, alpha=0.8, color='blue')
+    bars2 = ax.bar(x + width/2, metric_values2, width, label=file2_name, 
+                   yerr=error_bars2, capsize=5, alpha=0.8, color='orange')
     
     # Add labels, title, legend
     ax.set_xlabel('Configuration (Concurrency)', fontsize=12)
@@ -237,22 +276,28 @@ def plot_all_metrics_combined(organized_data, metrics, file1_name, file2_name, o
         # Get values for all metrics
         metrics_values1 = []
         metrics_values2 = []
+        error_bars1 = []
+        error_bars2 = []
         percent_diffs = []
         
         for metric in metrics:
-            val1 = entry1['summary'].get(metric, 0) if entry1 else 0
-            val2 = entry2['summary'].get(metric, 0) if entry2 else 0
+            val1, err1 = get_metric_value_and_error(entry1, metric)
+            val2, err2 = get_metric_value_and_error(entry2, metric)
             metrics_values1.append(val1)
             metrics_values2.append(val2)
+            error_bars1.append(err1)
+            error_bars2.append(err2)
             percent_diffs.append(calculate_percent_diff(val1, val2))
         
         # Generate x positions
         x = np.arange(len(metrics))
         width = 0.35
         
-        # Plot bars
-        bars1 = ax.bar(x - width/2, metrics_values1, width, label=file1_name)
-        bars2 = ax.bar(x + width/2, metrics_values2, width, label=file2_name)
+        # Plot bars with error bars
+        bars1 = ax.bar(x - width/2, metrics_values1, width, label=file1_name,
+                       yerr=error_bars1, capsize=5, alpha=0.8, color='blue')
+        bars2 = ax.bar(x + width/2, metrics_values2, width, label=file2_name,
+                       yerr=error_bars2, capsize=5, alpha=0.8, color='orange')
         
         # Set title for this subplot
         ax.set_title(f'{config} (Concurrency: {concurrency})', fontsize=14)
@@ -330,20 +375,24 @@ def plot_metrics_as_subplots(organized_data, metrics, file1_name, file2_name, ou
     for idx, metric in enumerate(metrics[:4]):  # Limit to first 4 metrics
         ax = axes[idx]
         
-        # Extract metric values and concurrency
+        # Extract metric values, error bars, and concurrency
         metric_values1 = []
         metric_values2 = []
+        error_bars1 = []
+        error_bars2 = []
         concurrency_values = []
         
         for config in configs:
             entry1 = organized_data[config]['file1']
             entry2 = organized_data[config]['file2']
             
-            val1 = entry1['summary'].get(metric, 0) if entry1 else 0
-            val2 = entry2['summary'].get(metric, 0) if entry2 else 0
+            val1, err1 = get_metric_value_and_error(entry1, metric)
+            val2, err2 = get_metric_value_and_error(entry2, metric)
             
             metric_values1.append(val1)
             metric_values2.append(val2)
+            error_bars1.append(err1)
+            error_bars2.append(err2)
             
             # Get concurrency value (should be the same for both entries)
             if entry1:
@@ -358,9 +407,11 @@ def plot_metrics_as_subplots(organized_data, metrics, file1_name, file2_name, ou
         # Calculate percent differences
         percent_diffs = [calculate_percent_diff(val1, val2) for val1, val2 in zip(metric_values1, metric_values2)]
         
-        # Plot bars
-        bars1 = ax.bar(x - width/2, metric_values1, width, color='#1f77b4')  # Blue
-        bars2 = ax.bar(x + width/2, metric_values2, width, color='#ff7f0e')  # Orange
+        # Plot bars with error bars
+        bars1 = ax.bar(x - width/2, metric_values1, width, color='#1f77b4', alpha=0.8,
+                       yerr=error_bars1, capsize=5)  # Blue
+        bars2 = ax.bar(x + width/2, metric_values2, width, color='#ff7f0e', alpha=0.8,
+                       yerr=error_bars2, capsize=5)  # Orange
         
         if idx == 0:  # Only save bars from first plot for legend
             all_bars1 = bars1

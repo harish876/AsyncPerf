@@ -128,7 +128,7 @@ def parse_benchmark_output(output, config_name, config_metadata, tags):
     return results
 
 def average_results(result_list):
-    """Average the results from multiple runs"""
+    """Average the results from multiple runs and store individual values for error bars"""
     if not result_list or len(result_list) == 0:
         return None
         
@@ -142,7 +142,7 @@ def average_results(result_list):
         'summary': {}
     }
     
-    # Calculate averages for each metric in the summary
+    # Calculate averages and store individual values for each metric in the summary
     metrics = set()
     for result in result_list:
         metrics.update(result['summary'].keys())
@@ -150,7 +150,11 @@ def average_results(result_list):
     for metric in metrics:
         values = [r['summary'].get(metric) for r in result_list if metric in r['summary']]
         if values:
-            avg_result['summary'][metric] = round(mean(values), 2)
+            # Store both average and individual values
+            avg_result['summary'][metric] = {
+                'average': round(mean(values), 2),
+                'values': values  # Store all individual measurements for error bar calculation
+            }
     
     return avg_result
 

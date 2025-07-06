@@ -187,7 +187,7 @@ int main(int argc, char *const *argv) {
   // atoi(argv[1]),
   //                      NULL, NULL, &handle_request, PAGE,
   //                      MHD_OPTION_SOCK_ADDR, &serv_addr, MHD_OPTION_END);
-  d = MHD_start_daemon(MHD_USE_EPOLL_INTERNAL_THREAD | MHD_USE_DEBUG, PORT,
+  d = MHD_start_daemon(MHD_USE_SELECT_INTERNALLY | MHD_USE_DEBUG, PORT,
                        NULL, NULL, &handle_request, PAGE, MHD_OPTION_SOCK_ADDR,
                        &serv_addr, MHD_OPTION_NOTIFY_COMPLETED,
                        request_completed, NULL, MHD_OPTION_CONNECTION_TIMEOUT,
