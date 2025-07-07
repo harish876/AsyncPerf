@@ -1,0 +1,977 @@
+# Event 'task-clock:ppp'
+#
+# Data files:
+#  [0] perf_c_cjson (Baseline)
+#  [1] perf_rust_cjson 
+#  [2] perf_rust_tokio_cjson 
+#
+# Baseline/0  Delta Abs/1  Delta Abs/2  Shared Object           Symbol                                                                                                                                                                                                                                                                   
+# ..........  ...........  ...........  ......................  .........................................................................................................................................................................................................................................................................
+#
+                   +2.04%               libc.so.6               [.] __send
+                   +1.64%               http_server_rust        [.] http_server_rust::server::use_epoll
+                   +1.55%               http_server_rust        [.] http_server_rust::server::handle_connection_event
+       0.56%       +1.45%       +0.88%  libc.so.6               [.] malloc
+                   +1.30%               http_server_rust        [.] http_server_rust::connection_handler::process_http_request
+                   +1.20%               http_server_rust        [.] http_server_rust::json::json_get
+                   +0.75%               http_server_rust        [.] core::hash::BuildHasher::hash_one
+                   +0.71%               http_server_rust        [.] <core::str::lossy::Utf8Chunks as core::iter::traits::iterator::Iterator>::next
+                   +0.67%               http_server_rust        [.] <core::str::pattern::CharSearcher as core::str::pattern::Searcher>::next_match
+                   +0.61%               http_server_rust        [.] core::slice::memchr::memchr_aligned
+       0.15%       +0.56%               libc.so.6               [.] __memset_avx2_unaligned_erms
+                   +0.51%               http_server_rust        [.] _ZN71_$LT$core..hash..sip..Hasher$LT$S$GT$$u20$as$u20$core..hash..Hasher$GT$5write17hb3886641d82d9c45E.llvm.1912882306782303611
+       0.01%       +0.49%       +0.11%  libc.so.6               [.] malloc_consolidate
+       0.30%       +0.45%       +0.21%  libc.so.6               [.] _int_free
+                   +0.44%               http_server_rust        [.] hashbrown::map::HashMap<K,V,S,A>::insert
+       1.00%       +0.43%       -0.18%  libc.so.6               [.] _int_malloc
+                   +0.43%               http_server_rust        [.] alloc::str::<impl str>::to_lowercase
+                   +0.40%               [kernel.kallsyms]       [k] __sys_sendto
+       3.57%       +0.39%       -3.46%  libc.so.6               [.] epoll_ctl
+                   +0.36%               http_server_rust        [.] hashbrown::raw::RawTable<T,A>::reserve_rehash
+                   +0.36%       +0.16%  libc.so.6               [.] __memcmp_avx2_movbe
+       0.45%       +0.35%       +0.28%  libc.so.6               [.] cfree@GLIBC_2.2.5
+                   +0.35%               http_server_rust        [.] _ZN91_$LT$core..str..iter..SplitWhitespace$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h76b149ddc281eb4aE.llvm.16361139390946308788
+                   +0.31%               http_server_rust        [.] core::str::pattern::StrSearcher::new
+       1.01%       +0.30%       -0.30%  [kernel.kallsyms]       [k] __fdget
+                   +0.27%               http_server_rust        [.] alloc::string::String::from_utf8_lossy
+       0.54%       -0.26%       -0.38%  [kernel.kallsyms]       [k] __put_user_nocheck_4
+                   +0.25%               http_server_rust        [.] core::str::<impl str>::trim_matches
+                   +0.24%               http_server_rust        [.] _RNvCs691rhTbG0Ee_7___rustc11___rdl_alloc
+                   +0.23%               http_server_rust        [.] core::fmt::write
+                   +0.22%               http_server_rust        [.] <alloc::string::String as core::fmt::Write>::write_str
+       1.97%       +0.21%       -0.04%  libc.so.6               [.] __libc_recv
+                   +0.20%       +0.17%  libc.so.6               [.] accept4
+                   +0.19%               http_server_rust        [.] <std::net::tcp::TcpStream as std::io::Write>::write
+       0.61%       +0.18%       +0.81%  [kernel.kallsyms]       [k] rep_movs_alternative
+                   +0.17%               http_server_rust        [.] <alloc::vec::Vec<T> as alloc::vec::spec_from_iter::SpecFromIter<T,I>>::from_iter
+                   +0.17%               http_server_rust        [.] alloc::fmt::format::format_inner
+       1.66%       +0.17%       -0.51%  [kernel.kallsyms]       [k] sock_poll
+       1.35%       -0.16%       +0.40%  libc.so.6               [.] __memmove_avx_unaligned_erms
+                   +0.16%               http_server_rust        [.] <hashbrown::raw::RawTable<T,A> as core::ops::drop::Drop>::drop
+       0.46%       +0.15%       +0.15%  [kernel.kallsyms]       [k] tcp_recvmsg_locked
+       1.04%       +0.15%       -0.37%  [kernel.kallsyms]       [k] ep_item_poll.isra.0
+       0.78%       +0.14%       -0.51%  [kernel.kallsyms]       [k] tcp_poll
+       0.81%       -0.13%       -0.20%  [kernel.kallsyms]       [k] tcp_clean_rtx_queue.constprop.0
+       1.41%       -0.13%       -0.32%  [kernel.kallsyms]       [k] __inet_lookup_established
+       0.53%       +0.13%       -0.01%  [kernel.kallsyms]       [k] sk_filter_trim_cap
+                   +0.12%               http_server_rust        [.] _RNvCs691rhTbG0Ee_7___rustc13___rdl_dealloc
+       0.66%       +0.12%       +0.10%  [kernel.kallsyms]       [k] pvclock_clocksource_read_nowd
+                   +0.11%               libc.so.6               [.] __GI___ioctl
+       3.12%       +0.11%       -1.48%  [kernel.kallsyms]       [k] do_syscall_64
+       0.35%       -0.11%       -0.12%  [kernel.kallsyms]       [k] kfree_skbmem
+       0.53%       -0.10%       -0.14%  [kernel.kallsyms]       [k] __dev_queue_xmit
+       0.16%       +0.10%       +0.00%  [kernel.kallsyms]       [k] bpf_prog_fbee7646fdd03110_sd_devices
+       0.94%       -0.10%       -0.10%  [kernel.kallsyms]       [k] __tcp_transmit_skb
+       0.71%       +0.10%       -0.00%  [kernel.kallsyms]       [k] skb_release_data
+       0.10%       +0.10%       -0.00%  [kernel.kallsyms]       [k] validate_xmit_skb
+                   +0.09%               http_server_rust        [.] core::fmt::num::imp::<impl u32>::_fmt
+       0.22%       +0.09%       -0.01%  [kernel.kallsyms]       [k] tcp_write_xmit
+       0.33%       -0.09%       +0.02%  [kernel.kallsyms]       [k] clear_page_erms
+       0.32%       +0.09%       +0.16%  [kernel.kallsyms]       [k] __netif_receive_skb_core.constprop.0
+                   +0.09%               [kernel.kallsyms]       [k] __x64_sys_sendto
+                   +0.09%               http_server_rust        [.] <std::net::tcp::TcpStream as std::io::Read>::read
+       0.24%       -0.09%       +0.20%  libc.so.6               [.] unlink_chunk.isra.0
+       0.12%       +0.09%       +0.03%  [kernel.kallsyms]       [k] apparmor_socket_recvmsg
+       4.74%       -0.09%       -0.32%  [kernel.kallsyms]       [k] _raw_spin_unlock_irqrestore
+       0.57%       -0.08%       -0.03%  [kernel.kallsyms]       [k] __ip_queue_xmit
+                   +0.08%               http_server_rust        [.] core::fmt::Formatter::pad_integral
+       0.66%       +0.08%       -0.12%  [kernel.kallsyms]       [k] __sys_recvfrom
+       0.61%       -0.08%       -0.18%  [kernel.kallsyms]       [k] ip_finish_output2
+       0.13%       +0.08%       +0.03%  [kernel.kallsyms]       [k] __raw_spin_lock_irqsave
+       0.97%       -0.08%       -0.22%  [kernel.kallsyms]       [k] memset_orig
+       0.25%       +0.07%       -0.03%  [kernel.kallsyms]       [k] loopback_xmit
+       0.35%       -0.07%       -0.20%  [kernel.kallsyms]       [k] mutex_lock
+       0.44%       -0.07%       -0.05%  [kernel.kallsyms]       [k] __get_user_8
+                   +0.07%               http_server_rust        [.] _RNvCs691rhTbG0Ee_7___rustc12___rust_alloc
+                   +0.07%               http_server_rust        [.] core::fmt::Formatter::pad
+       0.21%       +0.07%       -0.00%  [kernel.kallsyms]       [k] slab_update_freelist.isra.0
+       0.42%       +0.07%       +0.06%  [kernel.kallsyms]       [k] sock_def_readable
+       0.03%       +0.06%       +0.01%  [kernel.kallsyms]       [k] tcp_rate_gen
+       0.78%       -0.06%       -0.18%  [kernel.kallsyms]       [k] tcp_check_space
+                   +0.06%               http_server_rust        [.] _ZN5alloc7raw_vec11finish_grow17hc968180c4fb865b0E.llvm.8057009142175728852
+       0.15%       +0.06%       +0.04%  [kernel.kallsyms]       [k] tcp_schedule_loss_probe.part.0
+       0.15%       +0.06%       +0.01%  [kernel.kallsyms]       [k] refill_stock
+       0.30%       -0.06%       -0.01%  [kernel.kallsyms]       [k] __build_skb_around
+       0.08%       -0.06%       -0.01%  [kernel.kallsyms]       [k] kmalloc_reserve
+       0.26%       +0.06%       -0.07%  [kernel.kallsyms]       [k] tcp_rcv_space_adjust
+       0.38%       +0.06%       -0.15%  [kernel.kallsyms]       [k] dst_release
+                   +0.06%               http_server_rust        [.] alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle
+       0.15%       -0.06%       -0.09%  [kernel.kallsyms]       [k] begin_current_label_crit_section
+       0.36%       +0.06%       +0.02%  [kernel.kallsyms]       [k] kmem_cache_alloc_noprof
+       0.20%       -0.05%               [kernel.kallsyms]       [k] _copy_from_user
+       0.29%       -0.05%       -0.21%  [kernel.kallsyms]       [k] tcp_stream_memory_free
+                   +0.05%               http_server_rust        [.] core::fmt::num::imp::<impl core::fmt::Display for u32>::fmt
+       0.14%       +0.05%       -0.01%  [kernel.kallsyms]       [k] eth_type_trans
+       0.06%       +0.05%       +0.01%  [kernel.kallsyms]       [k] __tcp_select_window
+       0.13%       +0.05%       +0.00%  [kernel.kallsyms]       [k] __memcg_slab_post_alloc_hook
+       0.10%       -0.05%       -0.05%  [kernel.kallsyms]       [k] tcp_do_parse_auth_options
+       0.26%       -0.05%       -0.22%  [kernel.kallsyms]       [k] mutex_unlock
+       0.02%       +0.05%       +0.00%  [kernel.kallsyms]       [k] sk_stop_timer
+       0.28%       -0.05%       -0.10%  [kernel.kallsyms]       [k] handle_softirqs
+       0.21%       -0.05%       -0.04%  [kernel.kallsyms]       [k] do_softirq.part.0
+       0.08%       +0.05%       +0.01%  [kernel.kallsyms]       [k] tcp_push
+       0.16%       +0.05%       -0.01%  [kernel.kallsyms]       [k] tcp_wfree
+       0.36%       -0.05%       -0.02%  [kernel.kallsyms]       [k] sock_rfree
+       0.14%       +0.05%       +0.00%  [kernel.kallsyms]       [k] apparmor_socket_sendmsg
+       0.06%       +0.05%       -0.01%  [kernel.kallsyms]       [k] sk_free
+       0.13%       +0.05%       -0.02%  [kernel.kallsyms]       [k] skb_page_frag_refill
+       0.10%       -0.05%       -0.01%  [kernel.kallsyms]       [k] schedule_hrtimeout_range_clock
+       0.04%       +0.04%       +0.02%  [kernel.kallsyms]       [k] tcp_rate_skb_delivered
+       0.11%       +0.04%       -0.01%  [kernel.kallsyms]       [k] skb_release_head_state
+       0.18%       +0.04%       -0.05%  [kernel.kallsyms]       [k] __slab_free
+       0.03%       +0.04%       -0.02%  [kernel.kallsyms]       [k] __rseq_handle_notify_resume
+       0.17%       +0.04%       -0.04%  [kernel.kallsyms]       [k] cubictcp_cwnd_event
+       0.25%       +0.04%       +0.00%  [kernel.kallsyms]       [k] tcp_event_data_recv
+       0.13%       -0.04%       -0.01%  [kernel.kallsyms]       [k] security_sock_rcv_skb
+       0.53%       +0.04%       -0.01%  [kernel.kallsyms]       [k] kmem_cache_alloc_node_noprof
+       0.14%       -0.04%       +0.00%  [kernel.kallsyms]       [k] _copy_from_iter
+       0.08%       +0.04%       -0.01%  [kernel.kallsyms]       [k] rb_erase
+       2.43%       +0.04%       -2.36%  [kernel.kallsyms]       [k] do_epoll_ctl
+                   +0.04%               http_server_rust        [.] _RNvCs691rhTbG0Ee_7___rustc14___rust_dealloc
+       0.15%       -0.04%       -0.12%  [kernel.kallsyms]       [k] fput
+       0.29%       +0.04%       -0.05%  [kernel.kallsyms]       [k] ip_rcv_finish_core.isra.0
+       0.21%       +0.04%       -0.05%  [kernel.kallsyms]       [k] __rcu_read_unlock
+       0.09%       -0.04%       -0.05%  [kernel.kallsyms]       [k] sk_reset_timer
+       0.10%       -0.04%       -0.06%  [kernel.kallsyms]       [k] tcp_v4_fill_cb
+       0.10%       -0.04%       -0.05%  [kernel.kallsyms]       [k] tcp_rack_advance
+       1.00%       +0.04%       -0.07%  [kernel.kallsyms]       [k] aa_inet_msg_perm
+       0.32%       +0.04%       +0.01%  [kernel.kallsyms]       [k] __virt_addr_valid
+       0.20%       -0.04%       -0.01%  [kernel.kallsyms]       [k] _raw_spin_unlock_irq
+       0.57%       -0.04%       -0.07%  [kernel.kallsyms]       [k] tcp_ack
+       0.05%       -0.04%       -0.01%  [kernel.kallsyms]       [k] __ep_remove
+       0.14%       -0.04%       -0.00%  [kernel.kallsyms]       [k] neigh_hh_output
+       0.21%       -0.04%       -0.04%  [kernel.kallsyms]       [k] ip_output
+       0.08%       +0.04%       -0.01%  [kernel.kallsyms]       [k] dev_hard_start_xmit
+                   +0.04%               http_server_rust        [.] core::fmt::num::imp::<impl u64>::_fmt
+                   +0.04%               http_server_rust        [.] core::num::<impl u32>::from_ascii_radix
+       0.07%       +0.04%       -0.01%  [kernel.kallsyms]       [k] cubictcp_cong_avoid
+       0.07%       +0.04%       +0.01%  [kernel.kallsyms]       [k] validate_xmit_xfrm
+       0.60%       -0.04%       -0.42%  [kernel.kallsyms]       [k] _raw_write_unlock_irq
+       0.17%       -0.03%       -0.02%  [kernel.kallsyms]       [k] syscall_exit_to_user_mode
+       0.10%       -0.03%       -0.02%  [kernel.kallsyms]       [k] ip_send_check
+       0.04%       +0.03%       +0.02%  [kernel.kallsyms]       [k] inet_send_prepare
+       0.04%       -0.03%       -0.01%  [kernel.kallsyms]       [k] consume_obj_stock
+       0.04%       -0.03%       -0.02%  [kernel.kallsyms]       [k] tcp_send_delayed_ack
+       0.04%       -0.03%       +0.02%  [kernel.kallsyms]       [k] skb_do_copy_data_nocache
+       0.10%       +0.03%       +0.03%  [kernel.kallsyms]       [k] tcp_update_pacing_rate
+       0.27%       -0.03%       -0.02%  [kernel.kallsyms]       [k] __rcu_read_lock
+       0.05%       -0.03%       +0.01%  [kernel.kallsyms]       [k] netif_rx_internal
+       0.06%       -0.03%       -0.01%  [kernel.kallsyms]       [k] apparmor_file_alloc_security
+       0.06%       -0.03%       +0.01%  [kernel.kallsyms]       [k] __x64_sys_recvfrom
+       0.08%       +0.03%       -0.01%  [kernel.kallsyms]       [k] enqueue_to_backlog
+       0.07%       -0.03%       +0.01%  [kernel.kallsyms]       [k] bpf_skops_write_hdr_opt.isra.0
+       0.07%       +0.03%       -0.02%  [kernel.kallsyms]       [k] mem_cgroup_handle_over_high
+       0.15%       +0.03%       -0.06%  [kernel.kallsyms]       [k] rb_first
+       0.14%       +0.03%       -0.00%  [kernel.kallsyms]       [k] tcp_queue_rcv
+       0.21%       +0.03%       +0.02%  [kernel.kallsyms]       [k] raw_v4_input
+       0.20%       +0.03%       -0.04%  [kernel.kallsyms]       [k] tcp_rtt_estimator
+       0.09%       -0.03%       -0.07%  [kernel.kallsyms]       [k] __release_sock
+       0.61%       -0.03%       -0.09%  [kernel.kallsyms]       [k] net_rx_action
+       0.78%       +0.03%       -0.13%  [kernel.kallsyms]       [k] _raw_spin_lock_bh
+       0.03%       -0.03%       -0.02%  [kernel.kallsyms]       [k] tcp_add_backlog
+       0.11%       +0.03%       -0.04%  [kernel.kallsyms]       [k] __x86_indirect_thunk_rax
+       1.65%       -0.03%       -0.39%  libc.so.6               [.] _int_free_merge_chunk
+       1.43%       +0.03%       -0.17%  [kernel.kallsyms]       [k] finish_task_switch.isra.0
+       0.10%       +0.03%       -0.00%  [kernel.kallsyms]       [k] release_sock
+       1.27%       +0.03%       -0.50%  libc.so.6               [.] epoll_wait
+       0.05%       -0.03%       -0.01%  [kernel.kallsyms]       [k] skb_push
+       0.02%       +0.03%       +0.00%  [kernel.kallsyms]       [k] dentry_unlink_inode
+       0.10%       +0.03%       +0.01%  [kernel.kallsyms]       [k] try_charge_memcg
+       0.24%       +0.03%       -0.04%  [kernel.kallsyms]       [k] tcp_current_mss
+       0.06%       -0.03%       -0.03%  [kernel.kallsyms]       [k] __cond_resched
+       0.06%       -0.03%       +0.02%  [kernel.kallsyms]       [k] tcp_stream_alloc_skb
+       0.06%       -0.03%       -0.01%  [kernel.kallsyms]       [k] __rmqueue_pcplist
+       0.06%       -0.03%       +0.00%  [kernel.kallsyms]       [k] migrate_disable
+       0.01%       +0.03%       +0.01%  [kernel.kallsyms]       [k] _raw_spin_lock_irq
+       0.08%       +0.03%       -0.04%  libc.so.6               [.] __close
+       0.08%       +0.03%       +0.03%  [kernel.kallsyms]       [k] sk_forced_mem_schedule
+       0.14%       -0.03%       -0.03%  [kernel.kallsyms]       [k] apparmor_ip_postroute
+       0.07%       -0.03%       -0.05%  [kernel.kallsyms]       [k] check_stack_object
+       0.07%       -0.03%       -0.03%  [kernel.kallsyms]       [k] schedule_debug.isra.0
+       0.00%       +0.03%       +0.01%  [kernel.kallsyms]       [k] tcp_wmem_schedule
+       0.07%       -0.03%       -0.01%  [kernel.kallsyms]       [k] sock_put
+                   +0.03%               http_server_rust        [.] <alloc::borrow::Cow<str> as alloc::string::SpecToString>::spec_to_string
+                   +0.03%               http_server_rust        [.] <str as core::fmt::Display>::fmt
+                   +0.03%               http_server_rust        [.] core::fmt::Formatter::pad_integral::write_prefix
+       0.08%       -0.03%       +0.04%  [kernel.kallsyms]       [k] sk_skb_reason_drop
+       0.14%       +0.03%       -0.00%  [kernel.kallsyms]       [k] ip_finish_output
+       0.09%       -0.02%       -0.00%  [kernel.kallsyms]       [k] tcp_release_cb
+       0.03%       -0.02%               [kernel.kallsyms]       [k] inet_accept
+       0.19%       +0.02%       -0.04%  [kernel.kallsyms]       [k] check_heap_object
+       0.03%       -0.02%       -0.03%  [kernel.kallsyms]       [k] tcp_delack_max
+       0.04%       -0.02%       -0.02%  [kernel.kallsyms]       [k] netdev_core_pick_tx
+       0.04%       -0.02%       -0.00%  [kernel.kallsyms]       [k] __init_rwsem
+       0.03%       +0.02%       +0.10%  [kernel.kallsyms]       [k] tcp_options_write
+       0.03%       +0.02%       -0.02%  [kernel.kallsyms]       [k] inet_csk_accept
+       0.04%       -0.02%       -0.03%  [kernel.kallsyms]       [k] lockref_put_return
+       0.04%       -0.02%       -0.03%  [kernel.kallsyms]       [k] truncate_inode_pages_final
+       0.04%       -0.02%       -0.03%  [kernel.kallsyms]       [k] skb_csum_hwoffload_help
+       0.10%       +0.02%       -0.03%  [kernel.kallsyms]       [k] ipv4_mtu
+       0.05%       -0.02%       -0.01%  [kernel.kallsyms]       [k] kmem_cache_alloc_lru_noprof
+       0.02%       +0.02%       -0.01%  [kernel.kallsyms]       [k] tcp_validate_incoming
+       0.09%       +0.02%       -0.03%  [kernel.kallsyms]       [k] __tcp_push_pending_frames
+       0.01%       +0.02%       +0.03%  [kernel.kallsyms]       [k] skb_copy_datagram_iter
+       0.01%       +0.02%       +0.01%  [kernel.kallsyms]       [k] tcp_update_recv_tstamps
+       0.14%       -0.02%       -0.04%  [kernel.kallsyms]       [k] ip_rcv
+       0.07%       -0.02%       -0.04%  [kernel.kallsyms]       [k] migrate_enable
+       0.07%       -0.02%       -0.03%  [kernel.kallsyms]       [k] __check_object_size
+       0.00%       +0.02%       +0.01%  [kernel.kallsyms]       [k] apparmor_socket_accept
+       0.00%       +0.02%       +0.00%  [kernel.kallsyms]       [k] __sk_destruct
+       0.00%       +0.02%       -0.00%  [kernel.kallsyms]       [k] alloc_empty_file
+       0.00%       +0.02%               [kernel.kallsyms]       [k] _raw_write_lock_bh
+                   +0.02%       +0.01%  [kernel.kallsyms]       [k] _atomic_dec_and_lock
+                   +0.02%               http_server_rust        [.] std::net::tcp::TcpListener::accept
+       0.30%       -0.02%       -0.09%  [kernel.kallsyms]       [k] __copy_skb_header
+       0.07%       +0.02%       -0.01%  [kernel.kallsyms]       [k] nf_hook_slow
+       0.06%       +0.02%       -0.01%  [kernel.kallsyms]       [k] mod_objcg_state
+       1.16%       +0.02%       -0.33%  [kernel.kallsyms]       [k] tcp_sendmsg_locked
+       0.02%       -0.02%       -0.02%  [kernel.kallsyms]       [k] tcp_send_ack
+       0.02%       -0.02%       -0.00%  [kernel.kallsyms]       [k] skb_free_head
+       0.10%       -0.02%       -0.01%  [kernel.kallsyms]       [k] tcp_recv_timestamp
+       0.04%       +0.02%       -0.02%  [kernel.kallsyms]       [k] do_epoll_wait
+       0.04%       +0.02%       +0.02%  [kernel.kallsyms]       [k] tcp_v4_do_rcv
+       0.04%       +0.02%       -0.01%  [kernel.kallsyms]       [k] skb_network_protocol
+       0.12%       +0.02%       +0.00%  [kernel.kallsyms]       [k] skb_clone
+       0.03%       -0.02%       +0.04%  [kernel.kallsyms]       [k] do_user_addr_fault
+       0.03%       -0.02%       -0.02%  [kernel.kallsyms]       [k] tcp_ack_tstamp
+       0.03%       +0.02%       +0.02%  [kernel.kallsyms]       [k] rb_insert_color
+       0.03%       +0.02%       -0.01%  [kernel.kallsyms]       [k] rseq_update_cpu_node_id
+       0.03%       +0.02%       -0.00%  [kernel.kallsyms]       [k] ip_local_deliver
+       0.03%       +0.02%       +0.00%  [kernel.kallsyms]       [k] import_ubuf
+       0.12%       -0.02%       -0.05%  [kernel.kallsyms]       [k] __x64_sys_epoll_wait
+       0.02%       +0.02%       -0.00%  [kernel.kallsyms]       [k] mod_timer
+       0.02%       +0.02%       -0.00%  [kernel.kallsyms]       [k] apparmor_sock_graft
+       0.20%       -0.02%       +0.01%  [kernel.kallsyms]       [k] __local_bh_enable_ip
+       0.01%       +0.02%       +0.01%  [kernel.kallsyms]       [k] map_id_range_down
+       0.01%       +0.02%       +0.00%  [kernel.kallsyms]       [k] get_page_from_freelist
+       0.01%       +0.02%       -0.00%  [kernel.kallsyms]       [k] aa_inet_accept_perm
+       0.09%       +0.02%       -0.04%  [kernel.kallsyms]       [k] ipv4_pktinfo_prepare
+       0.06%       -0.02%       -0.02%  [kernel.kallsyms]       [k] __ip_local_out
+       0.01%       +0.02%       +0.02%  [kernel.kallsyms]       [k] hrtimer_active
+       0.01%       +0.02%       +0.01%  [kernel.kallsyms]       [k] get_random_u32
+       0.01%       +0.02%       -0.01%  [kernel.kallsyms]       [k] _raw_write_lock_irq
+       0.01%       +0.02%       -0.01%  [kernel.kallsyms]       [k] rmqueue
+       0.01%       +0.02%       -0.00%  [kernel.kallsyms]       [k] apparmor_d_instantiate
+       0.01%       +0.02%               [kernel.kallsyms]       [k] security_d_instantiate
+       0.16%       +0.02%       -0.03%  [kernel.kallsyms]       [k] apparmor_socket_sock_rcv_skb
+       0.07%       -0.02%       -0.03%  [kernel.kallsyms]       [k] tcp_ack_update_rtt
+       0.00%       +0.02%       +0.01%  [kernel.kallsyms]       [k] tcp_data_queue
+       0.00%       +0.02%       +0.00%  [kernel.kallsyms]       [k] alloc_inode
+       0.00%       +0.02%       +0.00%  [kernel.kallsyms]       [k] inet_csk_destroy_sock
+       0.00%       +0.02%       +0.00%  [kernel.kallsyms]       [k] inet_twsk_alloc
+       0.00%       +0.02%       +0.00%  [kernel.kallsyms]       [k] sock_alloc_inode
+       0.00%       +0.02%       -0.00%  [kernel.kallsyms]       [k] truncate_inode_pages_range
+                   +0.02%       +0.01%  [kernel.kallsyms]       [k] ima_file_free
+                   +0.02%       +0.01%  [kernel.kallsyms]       [k] strcmp
+                   +0.02%       +0.00%  [kernel.kallsyms]       [k] __inode_wait_for_writeback
+                   +0.02%               [kernel.kallsyms]       [k] mempolicy_slab_node
+                   +0.02%               http_server_rust        [.] core::fmt::num::imp::<impl core::fmt::Display for usize>::fmt
+       0.15%       +0.02%       -0.04%  [kernel.kallsyms]       [k] __ip_finish_output
+       0.14%       +0.01%       -0.12%  [kernel.kallsyms]       [k] __x64_sys_epoll_ctl
+       0.14%       +0.01%       -0.01%  [kernel.kallsyms]       [k] tcp_skb_entail
+       0.06%       +0.01%       -0.02%  [kernel.kallsyms]       [k] inet_steal_sock.constprop.0
+       0.06%       +0.01%       -0.02%  [kernel.kallsyms]       [k] schedule
+       0.16%       -0.01%       +0.07%  [kernel.kallsyms]       [k] ktime_get
+       0.02%       -0.01%       -0.02%  [kernel.kallsyms]       [k] inet_sock_destruct
+       0.02%       -0.01%       -0.02%  [kernel.kallsyms]       [k] obj_cgroup_charge
+       0.02%       -0.01%       +0.01%  [kernel.kallsyms]       [k] rcu_cblist_dequeue
+       0.02%       -0.01%       -0.01%  [kernel.kallsyms]       [k] percpu_counter_add_batch
+       0.02%       -0.01%               [kernel.kallsyms]       [k] iput
+       0.20%       +0.01%       -0.03%  [kernel.kallsyms]       [k] tcp_established_options
+       0.20%       +0.01%       +0.00%  [kernel.kallsyms]       [k] __alloc_skb
+       0.10%       -0.01%       -0.01%  [kernel.kallsyms]       [k] __sk_mem_reduce_allocated
+       0.02%       -0.01%       +0.02%  [kernel.kallsyms]       [k] kfree
+       0.05%       +0.01%       -0.03%  [kernel.kallsyms]       [k] inet_recvmsg
+       0.10%       -0.01%       -0.08%  [kernel.kallsyms]       [k] __put_user_nocheck_8
+       0.10%       -0.01%       -0.05%  [kernel.kallsyms]       [k] __check_object_size.part.0
+       0.10%       -0.01%       +0.01%  [kernel.kallsyms]       [k] ip_local_out
+       0.03%       -0.01%       +0.03%  [kernel.kallsyms]       [k] tcp_data_ready
+       0.03%       -0.01%       -0.02%  [kernel.kallsyms]       [k] __sock_wfree
+       0.03%       -0.01%       -0.02%  [kernel.kallsyms]       [k] locks_remove_posix
+       0.03%       -0.01%       -0.02%  [kernel.kallsyms]       [k] rb_next
+       0.03%       -0.01%       -0.01%  [kernel.kallsyms]       [k] __fput
+       0.25%       -0.01%       -0.02%  [kernel.kallsyms]       [k] tcp_rearm_rto
+       0.11%       +0.01%       +0.00%  [kernel.kallsyms]       [k] skb_clone_tx_timestamp
+       0.11%       -0.01%       -0.03%  [kernel.kallsyms]       [k] _copy_to_iter
+       0.04%       -0.01%       -0.01%  [kernel.kallsyms]       [k] do_accept
+       0.03%       +0.01%       -0.01%  [kernel.kallsyms]       [k] tcp_rbtree_insert
+       0.41%       -0.01%       -0.13%  [kernel.kallsyms]       [k] ep_send_events
+       0.04%       -0.01%       -0.02%  [kernel.kallsyms]       [k] tcp_mtu_probe
+       0.03%       +0.01%       +0.02%  [kernel.kallsyms]       [k] mem_cgroup_charge_skmem
+       0.19%       -0.01%       -0.09%  [kernel.kallsyms]       [k] ip_rcv_core
+       0.05%       -0.01%       -0.02%  [kernel.kallsyms]       [k] tcp_sendmsg
+       0.02%       +0.01%       -0.00%  [kernel.kallsyms]       [k] tcp_cwnd_validate
+       0.13%       -0.01%       -0.04%  [kernel.kallsyms]       [k] ip_skb_dst_mtu
+       0.06%       -0.01%       +0.02%  [kernel.kallsyms]       [k] tcp_inbound_hash
+       0.01%       +0.01%       +0.03%  [kernel.kallsyms]       [k] xas_start
+       0.01%       +0.01%       -0.01%  [kernel.kallsyms]       [k] fsnotify_grab_connector
+       0.01%       +0.01%       +0.00%  [kernel.kallsyms]       [k] ktime_get_seconds
+       0.06%       -0.01%       -0.03%  [kernel.kallsyms]       [k] rseq_ip_fixup
+       0.01%       +0.01%       +0.01%  [kernel.kallsyms]       [k] security_socket_accept
+       0.01%       +0.01%       +0.01%  [kernel.kallsyms]       [k] inet_unhash
+       0.01%       +0.01%       -0.01%  [kernel.kallsyms]       [k] __d_alloc
+       0.01%       +0.01%       -0.01%  [kernel.kallsyms]       [k] _copy_to_user
+       0.08%       +0.01%       -0.02%  [kernel.kallsyms]       [k] tcp_schedule_loss_probe
+       0.30%       +0.01%       -0.00%  [kernel.kallsyms]       [k] x64_sys_call
+       0.00%       +0.01%       -0.00%  [kernel.kallsyms]       [k] alloc_fd
+       0.00%       +0.01%       -0.00%  [kernel.kallsyms]       [k] mntget
+       0.37%       +0.01%       -0.07%  [kernel.kallsyms]       [k] tcp_v4_rcv
+                   +0.01%       +0.03%  [kernel.kallsyms]       [k] mas_walk
+                   +0.01%       +0.01%  [kernel.kallsyms]       [k] security_inode_free
+                   +0.01%       +0.01%  [kernel.kallsyms]       [k] apparmor_inode_free_security
+                   +0.01%               [kernel.kallsyms]       [k] __inet_accept
+                   +0.01%               [kernel.kallsyms]       [k] __x64_sys_ioctl
+                   +0.01%               [kernel.kallsyms]       [k] init_timer_key
+                   +0.01%               [kernel.kallsyms]       [k] ip_mc_drop_socket
+                   +0.01%               [kernel.kallsyms]       [k] module_put
+                   +0.01%               [kernel.kallsyms]       [k] run_timer_softirq
+                   +0.01%               [kernel.kallsyms]       [k] security_file_ioctl
+                   +0.01%               [kernel.kallsyms]       [k] stream_open
+                   +0.01%               http_server_rust        [.] hashbrown::raw::RawTable<T,A>::remove_entry
+       0.08%       -0.01%       -0.03%  [kernel.kallsyms]       [k] __sk_dst_check
+       0.08%       -0.01%       -0.01%  [kernel.kallsyms]       [k] tcp_mstamp_refresh
+       0.16%       -0.01%       -0.07%  [kernel.kallsyms]       [k] ip_protocol_deliver_rcu
+       0.09%       -0.01%       -0.02%  [kernel.kallsyms]       [k] inet_ehashfn
+       0.09%       -0.01%       -0.02%  [kernel.kallsyms]       [k] raw_local_deliver
+       0.09%       -0.01%       +0.01%  [kernel.kallsyms]       [k] ipv4_dst_check
+       0.01%       -0.01%       +0.02%  [kernel.kallsyms]       [k] mem_cgroup_uncharge_skmem
+       0.01%       -0.01%       -0.00%  [kernel.kallsyms]       [k] evict
+       0.01%       -0.01%       -0.00%  [kernel.kallsyms]       [k] irqentry_exit_to_user_mode
+       0.01%       -0.01%               [kernel.kallsyms]       [k] __destroy_inode
+       0.01%       -0.01%               [kernel.kallsyms]       [k] __x86_indirect_thunk_rcx
+       0.01%       -0.01%               [kernel.kallsyms]       [k] free_unref_page_commit
+       0.31%       -0.01%       -0.08%  [kernel.kallsyms]       [k] skb_attempt_defer_free
+       0.02%       -0.01%       -0.02%  [kernel.kallsyms]       [k] alloc_pages_noprof
+       0.02%       -0.01%       +0.02%  [kernel.kallsyms]       [k] tcp_set_state
+       0.02%       -0.01%       -0.02%  libc.so.6               [.] alloc_perturb
+       0.02%       -0.01%       -0.01%  [kernel.kallsyms]       [k] ns_to_timespec64
+       0.02%       -0.01%       -0.00%  [kernel.kallsyms]       [k] down_write
+       0.34%       +0.01%       -0.11%  [kernel.kallsyms]       [k] __memcg_slab_free_hook
+       0.03%       -0.01%       -0.02%  [kernel.kallsyms]       [k] __get_user_4
+       0.03%       -0.01%       +0.01%  [kernel.kallsyms]       [k] __call_rcu_common
+       0.04%       +0.01%       -0.01%  [kernel.kallsyms]       [k] sock_recvmsg
+       0.04%       +0.01%       +0.00%  [kernel.kallsyms]       [k] __netif_receive_skb
+       0.11%       -0.01%       +0.02%  [kernel.kallsyms]       [k] tcp_update_skb_after_send
+       0.03%       -0.01%       -0.01%  [kernel.kallsyms]       [k] tcp_chrono_start
+       0.04%       +0.01%       +0.01%  [kernel.kallsyms]       [k] _raw_spin_unlock_bh
+       0.04%       +0.01%       -0.01%  [kernel.kallsyms]       [k] raw_rcv
+       0.04%       +0.01%       +0.00%  [kernel.kallsyms]       [k] blkcg_maybe_throttle_current
+       0.04%       -0.01%       -0.00%  [kernel.kallsyms]       [k] sk_page_frag_refill
+       0.03%       +0.01%       -0.02%  [kernel.kallsyms]       [k] tcp_rate_check_app_limited
+       0.03%       +0.01%       -0.01%  [kernel.kallsyms]       [k] __tcp_ack_snd_check
+       0.03%       +0.01%       -0.01%  [kernel.kallsyms]       [k] apparmor_sk_free_security
+       0.11%       +0.01%       +0.02%  [kernel.kallsyms]       [k] __netif_receive_skb_one_core
+       0.04%       -0.01%       -0.02%  [kernel.kallsyms]       [k] wake_up_bit
+       0.03%       +0.01%       +0.02%  [kernel.kallsyms]       [k] _raw_spin_unlock
+       0.03%       +0.01%       -0.00%  [kernel.kallsyms]       [k] tcp_v4_send_check
+       0.41%       -0.01%       -0.02%  [kernel.kallsyms]       [k] ___slab_alloc
+       0.10%       +0.01%       -0.02%  [kernel.kallsyms]       [k] __napi_poll
+       0.05%       -0.01%       +0.03%  [kernel.kallsyms]       [k] security_socket_sendmsg
+       0.05%       -0.01%       -0.02%  [kernel.kallsyms]       [k] apparmor_file_free_security
+       0.02%       +0.01%       -0.01%  [kernel.kallsyms]       [k] ip_mc_sf_allow
+       0.02%       +0.01%       +0.01%  [kernel.kallsyms]       [k] __schedule
+       0.05%       -0.01%       +0.01%  [kernel.kallsyms]       [k] put_cpu_partial
+       0.02%       +0.01%       +0.00%  [kernel.kallsyms]       [k] __netif_rx
+       0.09%       +0.01%       -0.04%  [kernel.kallsyms]       [k] napi_consume_skb
+       0.01%       +0.01%       +0.02%  [kernel.kallsyms]       [k] __wake_up_sync_key
+       0.01%       +0.01%       -0.01%  [kernel.kallsyms]       [k] __srcu_read_lock
+       0.01%       +0.01%       -0.01%  [kernel.kallsyms]       [k] inet_release
+       0.01%       +0.01%       +0.00%  libc.so.6               [.] _int_free_maybe_consolidate
+       0.14%       -0.01%       -0.03%  [kernel.kallsyms]       [k] inet_sendmsg
+       0.06%       -0.01%       +0.01%  [kernel.kallsyms]       [k] ip_queue_xmit
+       0.01%       +0.01%       +0.01%  [kernel.kallsyms]       [k] apparmor_inode_alloc_security
+       0.01%       +0.01%       +0.01%  [kernel.kallsyms]       [k] sock_alloc
+       0.01%       +0.01%       +0.01%  [kernel.kallsyms]       [k] tcp_cleanup_rbuf
+       0.01%       +0.01%       +0.01%  [kernel.kallsyms]       [k] call_rcu
+       0.01%       +0.01%       -0.01%  [kernel.kallsyms]       [k] dentry_free
+       0.01%       +0.01%       -0.01%  [kernel.kallsyms]       [k] file_init_path
+       0.01%       +0.01%       -0.00%  [kernel.kallsyms]       [k] __dentry_kill
+       0.01%       +0.01%       -0.00%  [kernel.kallsyms]       [k] skb_condense
+       0.01%       +0.01%       -0.00%  [kernel.kallsyms]       [k] timer_delete
+       0.43%       -0.01%       -0.04%  [kernel.kallsyms]       [k] __skb_datagram_iter
+       0.07%       -0.01%       -0.00%  [kernel.kallsyms]       [k] lock_timer_base
+       0.00%       +0.01%       +0.02%  [kernel.kallsyms]       [k] refill_obj_stock
+       0.00%       +0.01%       +0.02%  [kernel.kallsyms]       [k] sched_balance_update_blocked_averages
+       0.00%       +0.01%       +0.01%  [kernel.kallsyms]       [k] inet_getname
+       0.00%       +0.01%       +0.00%  [kernel.kallsyms]       [k] init_file
+       0.00%       +0.01%       -0.00%  [kernel.kallsyms]       [k] __tcp_get_metrics
+       0.00%       +0.01%       -0.00%  [kernel.kallsyms]       [k] memcg_list_lru_alloc
+       0.00%       +0.01%       -0.00%  [kernel.kallsyms]       [k] setup_object
+       0.00%       +0.01%               [kernel.kallsyms]       [k] simple_copy_to_iter
+       0.22%       +0.01%       -0.06%  [kernel.kallsyms]       [k] __skb_clone
+       0.07%       -0.01%       +0.01%  [kernel.kallsyms]       [k] lock_sock_nested
+                   +0.01%       +0.02%  [kernel.kallsyms]       [k] tcp_try_rmem_schedule
+                   +0.01%       +0.01%  [kernel.kallsyms]       [k] prep_compound_page
+                   +0.01%       +0.01%  [kernel.kallsyms]       [k] tcp_close
+                   +0.01%       +0.01%  [kernel.kallsyms]       [k] destroy_inode
+                   +0.01%       +0.01%  [kernel.kallsyms]       [k] inet_twsk_hashdance_schedule
+                   +0.01%       +0.01%  [kernel.kallsyms]       [k] skb_rbtree_purge
+                   +0.01%       +0.00%  [kernel.kallsyms]       [k] __d_instantiate
+                   +0.01%       +0.00%  [kernel.kallsyms]       [k] __do_sys_brk
+                   +0.01%       +0.00%  [kernel.kallsyms]       [k] _compound_head
+                   +0.01%       +0.00%  [kernel.kallsyms]       [k] file_close_fd
+                   +0.01%       +0.00%  [kernel.kallsyms]       [k] filp_flush
+                   +0.01%       +0.00%  [kernel.kallsyms]       [k] flush_tlb_mm_range
+                   +0.01%       +0.00%  [kernel.kallsyms]       [k] folios_put_refs
+                   +0.01%       +0.00%  [kernel.kallsyms]       [k] get_mem_cgroup_from_mm
+                   +0.01%       +0.00%  [kernel.kallsyms]       [k] lock_for_kill
+                   +0.01%       +0.00%  [kernel.kallsyms]       [k] rmqueue_bulk
+                   +0.01%       +0.00%  [kernel.kallsyms]       [k] sock_close
+                   +0.01%       +0.00%  [kernel.kallsyms]       [k] tcp_update_metrics
+                   +0.01%               [kernel.kallsyms]       [k] ____fput
+                   +0.01%               [kernel.kallsyms]       [k] __free_slab
+                   +0.01%               [kernel.kallsyms]       [k] __init_waitqueue_head
+                   +0.01%               [kernel.kallsyms]       [k] __memcpy
+                   +0.01%               [kernel.kallsyms]       [k] __mod_node_page_state
+                   +0.01%               [kernel.kallsyms]       [k] __x64_sys_accept4
+                   +0.01%               [kernel.kallsyms]       [k] dnotify_flush
+                   +0.01%               [kernel.kallsyms]       [k] do_vfs_ioctl
+                   +0.01%               [kernel.kallsyms]       [k] ep_refcount_dec_and_test
+                   +0.01%               [kernel.kallsyms]       [k] fib_table_lookup
+                   +0.01%               [kernel.kallsyms]       [k] fsnotify_destroy_marks
+                   +0.01%               [kernel.kallsyms]       [k] get_unused_fd_flags
+                   +0.01%               [kernel.kallsyms]       [k] hook_file_ioctl
+                   +0.01%               [kernel.kallsyms]       [k] mas_wr_walk
+                   +0.01%               [kernel.kallsyms]       [k] native_send_call_func_single_ipi
+                   +0.01%               [kernel.kallsyms]       [k] rcu_core
+                   +0.01%               [kernel.kallsyms]       [k] security_sock_graft
+                   +0.01%               [kernel.kallsyms]       [k] seq_pad
+                   +0.01%               [kernel.kallsyms]       [k] tcp_time_wait
+                   +0.01%               [kernel.kallsyms]       [k] tcp_write_queue_purge
+                   +0.01%               [kernel.kallsyms]       [k] tlb_gather_mmu
+                   +0.01%               http_server_rust        [.] std::io::error::Error::kind
+                   +0.01%               http_server_rust        [.] std::os::unix::net::datagram::UnixDatagram::set_nonblocking
+                   +0.01%               ld-linux-x86-64.so.2    [.] _dl_relocate_object
+                   +0.01%               libc.so.6               [.] __brk
+       0.15%       +0.01%       -0.01%  [kernel.kallsyms]       [k] __mod_timer
+       0.15%       -0.00%       -0.04%  [kernel.kallsyms]       [k] __xfrm_policy_check2.constprop.0
+       0.15%       -0.00%       -0.03%  [kernel.kallsyms]       [k] ep_poll
+       0.15%       -0.00%       -0.02%  [kernel.kallsyms]       [k] tcp_event_new_data_sent
+       0.59%       -0.00%       -0.20%  [kernel.kallsyms]       [k] tcp_rcv_established
+       0.07%       +0.00%       +0.01%  [kernel.kallsyms]       [k] tcp_newly_delivered
+       0.21%       +0.00%       +0.04%  [kernel.kallsyms]       [k] process_backlog
+       0.21%       +0.00%       +0.00%  [kernel.kallsyms]       [k] tcp_tso_segs
+       0.01%       -0.00%       +0.01%  [kernel.kallsyms]       [k] evm_inode_alloc_security
+       0.01%       -0.00%       -0.01%  [kernel.kallsyms]       [k] expand_files
+       0.01%       -0.00%       -0.01%  [kernel.kallsyms]       [k] get_pfnblock_flags_mask
+       0.01%       -0.00%       +0.00%  [kernel.kallsyms]       [k] __sk_mem_raise_allocated
+       0.01%       -0.00%       -0.00%  [kernel.kallsyms]       [k] __kmalloc_node_noprof
+       0.01%       -0.00%       -0.00%  [kernel.kallsyms]       [k] __tcp_close
+       0.01%       -0.00%       -0.00%  [kernel.kallsyms]       [k] inode_init_once
+       0.01%       -0.00%       -0.00%  [kernel.kallsyms]       [k] rcu_nocb_unlock_irqrestore.part.0
+       0.01%       -0.00%       -0.00%  [kernel.kallsyms]       [k] rseq_get_rseq_cs
+       0.01%       -0.00%       -0.00%  [kernel.kallsyms]       [k] security_file_alloc
+       0.01%       -0.00%               [kernel.kallsyms]       [k] d_alloc_pseudo
+       0.01%       -0.00%               [kernel.kallsyms]       [k] ep_ptable_queue_proc
+       0.01%       -0.00%               [kernel.kallsyms]       [k] put_pid
+       0.01%       -0.00%               [kernel.kallsyms]       [k] up_write
+       0.50%       +0.00%       +0.05%  [kernel.kallsyms]       [k] _raw_spin_lock
+       0.06%       +0.00%       -0.02%  [kernel.kallsyms]       [k] security_socket_recvmsg
+       0.01%       -0.00%       -0.01%  [kernel.kallsyms]       [k] __tcp_send_ack.part.0
+       0.01%       -0.00%       -0.01%  [kernel.kallsyms]       [k] __zone_watermark_ok
+       0.01%       -0.00%       +0.00%  [kernel.kallsyms]       [k] get_any_partial
+       0.01%       -0.00%       +0.00%  [kernel.kallsyms]       [k] page_counter_try_charge
+       0.01%       -0.00%       -0.00%  [kernel.kallsyms]       [k] evm_file_release
+       0.02%       -0.00%       -0.02%  [kernel.kallsyms]       [k] __put_user_8
+       0.02%       -0.00%       -0.02%  [kernel.kallsyms]       [k] ep_done_scan
+       0.02%       -0.00%       +0.01%  [kernel.kallsyms]       [k] tcp_ack_update_window.isra.0
+       0.02%       -0.00%       -0.01%  [kernel.kallsyms]       [k] jiffies_to_usecs
+       0.71%       +0.00%       -0.14%  [kernel.kallsyms]       [k] mod_memcg_state
+       0.02%       -0.00%       -0.02%  [kernel.kallsyms]       [k] mod_node_page_state
+       0.02%       -0.00%       -0.01%  [kernel.kallsyms]       [k] __alloc_pages_noprof
+       0.12%       +0.00%       -0.02%  [kernel.kallsyms]       [k] __bpf_prog_run_save_cb
+       0.11%       +0.00%       -0.04%  [kernel.kallsyms]       [k] syscall_exit_to_user_mode_prepare
+       0.04%       -0.00%       -0.00%  [kernel.kallsyms]       [k] sock_queue_rcv_skb_reason
+       0.11%       +0.00%       -0.03%  [kernel.kallsyms]       [k] consume_stock
+       0.11%       +0.00%       +0.00%  [kernel.kallsyms]       [k] tcp_chrono_stop
+       0.63%       -0.00%       -0.05%  [kernel.kallsyms]       [k] kmem_cache_free
+       0.04%       -0.00%       +0.00%  [kernel.kallsyms]       [k] tcp_send_mss
+       0.03%       +0.00%       +0.03%  [kernel.kallsyms]       [k] tcp_rate_skb_sent
+       0.03%       +0.00%       +0.01%  [kernel.kallsyms]       [k] tcp_rack_update_reo_wnd
+       0.03%       +0.00%       +0.01%  [kernel.kallsyms]       [k] ip_local_deliver_finish
+       0.03%       +0.00%       -0.01%  [kernel.kallsyms]       [k] shuffle_freelist
+       0.34%       -0.00%       -0.08%  [kernel.kallsyms]       [k] kvm_clock_get_cycles
+       0.25%       +0.00%       -0.06%  [kernel.kallsyms]       [k] cubictcp_acked
+       0.05%       -0.00%       +0.02%  [kernel.kallsyms]       [k] tcp_small_queue_check.isra.0
+       0.02%       +0.00%       +0.01%  [kernel.kallsyms]       [k] is_vmalloc_addr
+       0.10%       +0.00%       -0.05%  [kernel.kallsyms]       [k] ktime_get_with_offset
+       0.02%       +0.00%       +0.01%  [kernel.kallsyms]       [k] _raw_spin_lock_irqsave
+       0.02%       +0.00%       +0.01%  [kernel.kallsyms]       [k] inode_init_always
+       0.02%       +0.00%       -0.01%  [kernel.kallsyms]       [k] schedule_hrtimeout_range
+       0.02%       +0.00%       +0.01%  [kernel.kallsyms]       [k] tcp_rcv_state_process
+       0.02%       +0.00%       -0.01%  [kernel.kallsyms]       [k] __kfree_skb
+       0.02%       +0.00%       +0.00%  [kernel.kallsyms]       [k] sched_update_worker
+       0.09%       +0.00%       +0.03%  [kernel.kallsyms]       [k] tcp_recvmsg
+       0.06%       -0.00%       +0.02%  [kernel.kallsyms]       [k] __usecs_to_jiffies
+       0.01%       +0.00%       +0.01%  [kernel.kallsyms]       [k] rmqueue_pcplist
+       0.01%       +0.00%       -0.01%  [kernel.kallsyms]       [k] inet_put_port
+       0.01%       +0.00%       -0.00%  [kernel.kallsyms]       [k] mntput
+       0.01%       +0.00%               [kernel.kallsyms]       [k] __sock_release
+       0.23%       +0.00%       -0.02%  [kernel.kallsyms]       [k] __tcp_cleanup_rbuf
+       0.01%       +0.00%       +0.01%  [kernel.kallsyms]       [k] hook_inode_free_security
+       0.01%       +0.00%       +0.01%  [kernel.kallsyms]       [k] tcp_v4_destroy_sock
+       0.01%       +0.00%       +0.01%  libc.so.6               [.] __errno_location
+       0.01%       +0.00%       -0.01%  [kernel.kallsyms]       [k] make_kgid
+       0.01%       +0.00%       -0.01%  [kernel.kallsyms]       [k] mem_cgroup_sk_alloc
+       0.01%       +0.00%       -0.00%  [kernel.kallsyms]       [k] memcpy_orig
+       0.01%       +0.00%               [kernel.kallsyms]       [k] free_unref_page
+       0.01%       +0.00%               [kernel.kallsyms]       [k] minmax_running_min
+       0.07%       -0.00%       -0.01%  [kernel.kallsyms]       [k] netif_skb_features
+       0.00%       +0.00%       +0.02%  [kernel.kallsyms]       [k] native_write_msr
+       0.00%       +0.00%       +0.01%  [kernel.kallsyms]       [k] __memset
+       0.00%       +0.00%       +0.01%  [kernel.kallsyms]       [k] __sk_mem_reclaim
+       0.00%       +0.00%       +0.01%  [kernel.kallsyms]       [k] _raw_spin_trylock
+       0.00%       +0.00%       +0.01%  [kernel.kallsyms]       [k] tcp_urg
+       0.00%       +0.00%       +0.00%  [kernel.kallsyms]       [k] ima_inode_free
+       0.00%       +0.00%       +0.00%  [kernel.kallsyms]       [k] security_file_release
+       0.00%       +0.00%       +0.00%  [kernel.kallsyms]       [k] xa_load
+       0.00%       +0.00%       -0.00%  [kernel.kallsyms]       [k] cgroup_sk_free
+       0.00%       +0.00%       -0.00%  [kernel.kallsyms]       [k] cond_accept_memory
+       0.00%       +0.00%       -0.00%  [kernel.kallsyms]       [k] d_set_d_op
+       0.00%       +0.00%       -0.00%  [kernel.kallsyms]       [k] fd_install
+       0.00%       +0.00%       -0.00%  [kernel.kallsyms]       [k] lockref_mark_dead
+       0.00%       +0.00%       -0.00%  [kernel.kallsyms]       [k] locks_remove_file
+       0.00%       +0.00%       -0.00%  [kernel.kallsyms]       [k] note_gp_changes
+       0.00%       +0.00%       -0.00%  [kernel.kallsyms]       [k] sched_balance_domains
+       0.00%       +0.00%       -0.00%  [kernel.kallsyms]       [k] tcp_cleanup_congestion_control
+       0.00%       +0.00%       -0.00%  [kernel.kallsyms]       [k] tcp_rcv_sne_update
+       0.00%       +0.00%       -0.00%  [kernel.kallsyms]       [k] tcp_sync_mss
+       0.00%       +0.00%               [kernel.kallsyms]       [k] __sk_free
+       0.00%       +0.00%               [kernel.kallsyms]       [k] __smp_call_single_queue
+       0.00%       +0.00%               [kernel.kallsyms]       [k] add_wait_queue
+       0.00%       +0.00%               [kernel.kallsyms]       [k] call_function_single_prep_ipi
+       0.00%       +0.00%               [kernel.kallsyms]       [k] d_flags_for_inode
+       0.00%       +0.00%               [kernel.kallsyms]       [k] d_instantiate
+       0.00%       +0.00%               [kernel.kallsyms]       [k] get_partial_node.part.0
+       0.00%       +0.00%               [kernel.kallsyms]       [k] inet_csk_clear_xmit_timers
+       0.00%       +0.00%               [kernel.kallsyms]       [k] inode_free_by_rcu
+       0.00%       +0.00%               [kernel.kallsyms]       [k] tcp_v4_reqsk_destructor
+       5.76%                            libc.so.6               [.] __vfscanf_internal
+       1.88%                    -1.83%  libc.so.6               [.] __GI___libc_write
+       1.35%                            http_server_c           [.] handle_connection_event
+       1.16%                            http_server_c           [.] process_http_request
+       1.14%                    -1.13%  [kernel.kallsyms]       [k] vfs_write
+       0.91%                            http_server_c           [.] use_epoll
+       0.76%                            libc.so.6               [.] __printf_buffer
+       0.68%                    -0.23%  [kernel.kallsyms]       [k] aa_file_perm
+       0.55%                            http_server_c           [.] json_get
+       0.52%                            http_server_c           [.] find_request_end
+       0.41%                            libc.so.6               [.] __strspn_sse42
+       0.35%                            libc.so.6               [.] __strcasecmp_l_avx2
+       0.33%                    -0.05%  [kernel.kallsyms]       [k] sock_write_iter
+       0.32%                            libc.so.6               [.] __isoc99_sscanf
+       0.32%                            libc.so.6               [.] __libc_calloc
+       0.32%                            libc.so.6               [.] __strstr_sse2_unaligned
+       0.31%                            libc.so.6               [.] __strcmp_avx2
+       0.29%                            libc.so.6               [.] _IO_old_init
+       0.29%                            libc.so.6               [.] __strtok_r
+       0.28%                    -0.02%  [kernel.kallsyms]       [k] apparmor_file_permission
+       0.27%                            libc.so.6               [.] __strlen_avx2
+       0.24%                            libc.so.6               [.] __printf_buffer_write
+       0.22%                            libc.so.6               [.] __strcspn_sse42
+       0.20%                            libc.so.6               [.] _IO_sputbackc
+       0.20%                            libc.so.6               [.] __GI_____strtoll_l_internal
+       0.19%                    -0.03%  [kernel.kallsyms]       [k] __fdget_pos
+       0.19%                            libc.so.6               [.] __libc_scratch_buffer_set_array_size
+       0.18%                            libc.so.6               [.] __strchrnul_avx2
+       0.16%                            libc.so.6               [.] __strdup
+       0.16%                            libc.so.6               [.] _itoa_word
+       0.16%                            libc.so.6               [.] __ctype_tolower_loc
+       0.16%                            libc.so.6               [.] __fcntl64_nocancel_adjusted
+       0.15%                            libc.so.6               [.] __snprintf_chk
+       0.15%                            libc.so.6               [.] __uflow
+       0.14%                            libc.so.6               [.] _IO_setb
+       0.14%                            libc.so.6               [.] _IO_str_init_static_internal
+       0.14%                            libc.so.6               [.] __vsnprintf_internal
+       0.14%                            libc.so.6               [.] accept
+       0.11%                            libc.so.6               [.] _IO_no_init
+       0.09%                            libc.so.6               [.] _IO_default_uflow
+       0.07%                            libc.so.6               [.] _IO_str_underflow
+       0.07%                            libc.so.6               [.] __GI_strtoll
+       0.07%                            libc.so.6               [.] __strcasecmp_avx2
+       0.06%                    +0.04%  [kernel.kallsyms]       [k] security_file_permission
+       0.05%                    -0.03%  [kernel.kallsyms]       [k] ep_insert
+       0.05%                    -0.01%  [kernel.kallsyms]       [k] rw_verify_area
+       0.04%                            [kernel.kallsyms]       [k] __x64_sys_write
+       0.04%                            [kernel.kallsyms]       [k] ksys_write
+       0.04%                            libc.so.6               [.] memset@plt
+       0.04%                            libc.so.6               [.] strtok
+       0.04%                            libc.so.6               [.] __libc_fcntl64
+       0.04%                            libc.so.6               [.] __memmove_chk_avx_unaligned_erms
+       0.04%                            libc.so.6               [.] __printf_buffer_done
+       0.03%                    -0.02%  [kernel.kallsyms]       [k] tcp_send_fin
+       0.03%                            libc.so.6               [.] __GI___libc_cleanup_pop_restore
+       0.03%                            libc.so.6               [.] memcpy@@GLIBC_2.14@plt
+       0.03%                            [kernel.kallsyms]       [k] __fdget_raw
+       0.02%                            http_server_c           [.] recv@plt
+       0.02%                            libc.so.6               [.] strlen@plt
+       0.02%                            http_server_c           [.] connection_state_new
+       0.02%                            http_server_c           [.] strcmp@plt
+       0.02%                            libc.so.6               [.] __GI___libc_cleanup_push_defer
+       0.02%                            libc.so.6               [.] malloc@plt
+       0.02%                            libc.so.6               [.] 0x00000000001956dd
+       0.01%                    -0.01%  [kernel.kallsyms]       [k] _find_next_zero_bit
+       0.01%                    -0.01%  [kernel.kallsyms]       [k] clear_inode
+       0.01%                    -0.01%  [kernel.kallsyms]       [k] obj_cgroup_uncharge_pages
+       0.01%                    +0.01%  [kernel.kallsyms]       [k] post_alloc_hook
+       0.01%                    -0.01%  [kernel.kallsyms]       [k] __sys_accept4
+       0.01%                    -0.00%  [kernel.kallsyms]       [k] inet_sk_rx_dst_set
+       0.01%                            [kernel.kallsyms]       [k] __x64_sys_fcntl
+       0.01%                            [kernel.kallsyms]       [k] mem_cgroup_commit_charge
+       0.01%                            [kernel.kallsyms]       [k] setfl
+       0.01%                            http_server_c           [.] free@plt
+       0.01%                            http_server_c           [.] strtok@plt
+       0.01%                    +0.02%  [kernel.kallsyms]       [k] xas_load
+       0.01%                    +0.01%  [kernel.kallsyms]       [k] __handle_mm_fault
+       0.01%                    +0.01%  [kernel.kallsyms]       [k] tcp_delack_timer
+       0.01%                    -0.01%  [kernel.kallsyms]       [k] __sk_mem_schedule
+       0.01%                    -0.01%  [kernel.kallsyms]       [k] file_close_fd_locked
+       0.01%                    -0.01%  [kernel.kallsyms]       [k] hook_file_alloc_security
+       0.01%                    -0.01%  [kernel.kallsyms]       [k] inode_has_buffers
+       0.01%                    -0.01%  [kernel.kallsyms]       [k] task_work_run
+       0.01%                    +0.00%  [kernel.kallsyms]       [k] sk_destruct
+       0.01%                    -0.00%  libc.so.6               [.] systrim.constprop.0
+       0.01%                            [kernel.kallsyms]       [k] __srcu_read_unlock
+       0.01%                            [kernel.kallsyms]       [k] alloc_file_pseudo
+       0.01%                            [kernel.kallsyms]       [k] new_inode_pseudo
+       0.01%                            [kernel.kallsyms]       [k] rcu_do_batch
+       0.01%                            [kernel.kallsyms]       [k] task_work_add
+       0.01%                            http_server_c           [.] __ctype_tolower_loc@plt
+       0.01%                            http_server_c           [.] __memcpy_chk@plt
+       0.01%                            http_server_c           [.] malloc@plt
+       0.00%                    +0.01%  [kernel.kallsyms]       [k] security_inode_alloc
+       0.00%                    +0.00%  [kernel.kallsyms]       [k] get_next_ino
+       0.00%                    +0.00%  [kernel.kallsyms]       [k] i_callback
+       0.00%                    +0.00%  [kernel.kallsyms]       [k] kick_process
+       0.00%                    +0.00%  [kernel.kallsyms]       [k] lock_vma_under_rcu
+       0.00%                    +0.00%  [kernel.kallsyms]       [k] mntput_no_expire
+       0.00%                    -0.00%  [kernel.kallsyms]       [k] __get_random_u32_below
+       0.00%                    -0.00%  [kernel.kallsyms]       [k] bit_waitqueue
+       0.00%                    -0.00%  [kernel.kallsyms]       [k] do_anonymous_page
+       0.00%                    -0.00%  [kernel.kallsyms]       [k] down_read_trylock
+       0.00%                    -0.00%  [kernel.kallsyms]       [k] policy_nodemask
+       0.00%                    -0.00%  [kernel.kallsyms]       [k] sk_stream_kill_queues
+       0.00%                    -0.00%  [kernel.kallsyms]       [k] tcp_free_fastopen_req
+       0.00%                            [kernel.kallsyms]       [k] __mkroute_output
+       0.00%                            [kernel.kallsyms]       [k] __mutex_init
+       0.00%                            [kernel.kallsyms]       [k] __pkru_allows_pkey
+       0.00%                            [kernel.kallsyms]       [k] __x64_sys_accept
+       0.00%                            [kernel.kallsyms]       [k] count_memcg_events.constprop.0
+       0.00%                            [kernel.kallsyms]       [k] discard_slab
+       0.00%                            [kernel.kallsyms]       [k] errseq_sample
+       0.00%                            [kernel.kallsyms]       [k] exit_mm
+       0.00%                            [kernel.kallsyms]       [k] folio_add_lru_vma
+       0.00%                            [kernel.kallsyms]       [k] free_tail_page_prepare
+       0.00%                            [kernel.kallsyms]       [k] free_unref_folios
+       0.00%                            [kernel.kallsyms]       [k] mas_find
+       0.00%                            [kernel.kallsyms]       [k] pmd_val
+       0.00%                            [kernel.kallsyms]       [k] skb_queue_purge_reason
+       0.00%                            [kernel.kallsyms]       [k] sock_free_inode
+       0.00%                            [kernel.kallsyms]       [k] strlen
+       0.00%                            [kernel.kallsyms]       [k] tcp_fin
+       0.00%                            [kernel.kallsyms]       [k] tcp_get_metrics
+       0.00%                            [kernel.kallsyms]       [k] tcp_leave_memory_pressure
+       0.00%                            [kernel.kallsyms]       [k] up_read
+       0.00%                            [kernel.kallsyms]       [k] vma_interval_tree_insert
+       0.00%                            [kernel.kallsyms]       [k] vma_prepare
+       0.00%                            [kernel.kallsyms]       [k] wakeup_source_unregister
+       0.00%                            http_server_c           [.] __isoc99_sscanf@plt
+       0.00%                            http_server_c           [.] __snprintf_chk@plt
+       0.00%                            http_server_c           [.] epoll_ctl@plt
+       0.00%                            http_server_c           [.] epoll_wait@plt
+       0.00%                            http_server_c           [.] memcpy@plt
+       0.00%                            http_server_c           [.] set_non_blocking
+       0.00%                            http_server_c           [.] strcasecmp@plt
+       0.00%                            libc.so.6               [.] __sbrk
+       0.00%                            libc.so.6               [.] strspn@plt
+                                +2.87%  http_server_rust-tokio  [.] hyper::proto::h1::dispatch::Dispatcher<D,Bs,I,T>::poll_loop
+                                +1.85%  http_server_rust-tokio  [.] <hyper::proto::h1::role::Server as hyper::proto::h1::Http1Transaction>::parse
+                                +1.69%  libc.so.6               [.] __GI___writev
+                                +1.24%  http_server_rust-tokio  [.] _ZN5tokio7runtime2io6driver6Driver4turn17h25628ce82ed67400E.llvm.14742881866234143154
+                                +1.13%  http_server_rust-tokio  [.] http::header::map::HeaderMap<T>::try_append2
+                                +1.04%  http_server_rust-tokio  [.] http_server_rust_tokio::json::json_get
+                                +0.88%  [kernel.kallsyms]       [k] vfs_writev
+                                +0.84%  http_server_rust-tokio  [.] hyper::proto::h1::io::Buffered<T,B>::poll_flush
+                                +0.74%  http_server_rust-tokio  [.] _ZN22http_server_rust_tokio4main28_$u7b$$u7b$closure$u7d$$u7d$28_$u7b$$u7b$closure$u7d$$u7d$17h9876cde1ffe70345E.llvm.17960325064795354612
+                                +0.60%  http_server_rust-tokio  [.] <hyper::proto::h1::role::Server as hyper::proto::h1::Http1Transaction>::encode
+                                +0.59%  http_server_rust-tokio  [.] tokio::runtime::task::state::State::transition_to_notified_by_val
+                                +0.59%  http_server_rust-tokio  [.] httparse::parse_headers_iter_uninit
+                                +0.43%  http_server_rust-tokio  [.] futures_core::task::__internal::atomic_waker::AtomicWaker::register
+                                +0.42%  [vdso]                  [.] 0x0000000000000e50
+                                +0.40%  http_server_rust-tokio  [.] http::header::map::HeaderMap<T>::try_insert_entry
+                                +0.40%  http_server_rust-tokio  [.] hyper::body::body::Sender::poll_ready
+                                +0.37%  http_server_rust-tokio  [.] <hyper::server::conn::Connection<I,S,E> as core::future::future::Future>::poll
+                                +0.32%  http_server_rust-tokio  [.] hyper::proto::h1::io::Buffered<T,B>::parse
+                                +0.32%  http_server_rust-tokio  [.] http::header::name::HeaderName::from_bytes
+                                +0.31%  http_server_rust-tokio  [.] tokio::runtime::io::scheduled_io::ScheduledIo::poll_readiness
+                                +0.29%  http_server_rust-tokio  [.] hyper::proto::h1::role::parse_headers
+                                +0.28%  http_server_rust-tokio  [.] futures_channel::mpsc::BoundedSenderInner<T>::try_send
+                                +0.27%  http_server_rust-tokio  [.] http::header::name::StandardHeader::from_bytes
+                                +0.27%  http_server_rust-tokio  [.] tokio::runtime::task::raw::RawTask::poll
+                                +0.26%  http_server_rust-tokio  [.] hyper::proto::h1::conn::Conn<I,B,T>::poll_read_head
+                                +0.26%  http_server_rust-tokio  [.] http::header::map::HeaderMap<T>::try_reserve_one
+                                +0.26%  http_server_rust-tokio  [.] hyper::proto::h1::dispatch::Dispatcher<D,Bs,I,T>::poll_catch
+                                +0.25%  http_server_rust-tokio  [.] httparse::Request::parse_with_config_and_uninit_headers
+                                +0.25%  http_server_rust-tokio  [.] _ZN4core3ptr44drop_in_place$LT$hyper..body..body..Body$GT$17heb9a781562784069E.llvm.3914317851477617025
+                                +0.25%  http_server_rust-tokio  [.] bytes::bytes_mut::shared_v_drop
+                                +0.25%  http_server_rust-tokio  [.] http::method::Method::from_bytes
+                                +0.24%  http_server_rust-tokio  [.] mio::poll::Poll::poll
+                                +0.24%  http_server_rust-tokio  [.] tokio::runtime::io::registration::Registration::poll_ready
+                                +0.23%  http_server_rust-tokio  [.] <core::str::lossy::Utf8Chunks as core::iter::traits::iterator::Iterator>::next
+                                +0.22%  http_server_rust-tokio  [.] _ZN4core3ptr46drop_in_place$LT$hyper..body..body..Sender$GT$17h1fdf4fde8af91e8fE.llvm.3914317851477617025
+                                +0.21%  http_server_rust-tokio  [.] hyper::proto::h1::io::WriteBuf<B>::buffer
+                                +0.21%  http_server_rust-tokio  [.] tokio::runtime::scheduler::current_thread::Core::next_task
+                                +0.21%  http_server_rust-tokio  [.] tokio::runtime::context::scoped::Scoped<T>::with
+                                +0.20%  http_server_rust-tokio  [.] bytes::bytes::Bytes::slice
+                                +0.20%  http_server_rust-tokio  [.] http::uri::path::PathAndQuery::from_shared
+                                +0.20%  http_server_rust-tokio  [.] tokio::io::poll_evented::PollEvented<E>::poll_read
+                                +0.20%  http_server_rust-tokio  [.] tokio::runtime::task::waker::wake_by_val
+                                +0.20%  [kernel.kallsyms]       [k] do_iter_readv_writev
+                                +0.20%  libc.so.6               [.] clock_gettime@@GLIBC_2.17
+                                +0.19%  http_server_rust-tokio  [.] <&std::os::unix::net::stream::UnixStream as std::io::Write>::write_vectored
+                                +0.19%  http_server_rust-tokio  [.] hyper::body::body::Body::new_channel
+                                +0.19%  http_server_rust-tokio  [.] tokio::runtime::task::core::Core<T,S>::poll
+                                +0.19%  http_server_rust-tokio  [.] <alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop
+                                +0.19%  http_server_rust-tokio  [.] alloc::sync::Arc<T,A>::drop_slow
+                                +0.19%  http_server_rust-tokio  [.] hyper::proto::h1::io::ReadStrategy::record
+                                +0.18%  http_server_rust-tokio  [.] _ZN15futures_channel4mpsc17Receiver$LT$T$GT$12next_message17h024e3a63ea916786E.llvm.7613315850459761880
+                                +0.18%  http_server_rust-tokio  [.] <alloc::string::String as core::fmt::Write>::write_str
+                                +0.17%  http_server_rust-tokio  [.] _ZN5hyper5proto2h14conn21Conn$LT$I$C$B$C$T$GT$11encode_head17hf74111e102c031a1E.llvm.7939167348949951960
+                                +0.17%  http_server_rust-tokio  [.] bytes::bytes::promotable_even_drop
+                                +0.17%  http_server_rust-tokio  [.] hyper::body::body::Body::poll_inner
+                                +0.17%  http_server_rust-tokio  [.] tokio::runtime::task::harness::Harness<T,S>::poll
+                                +0.16%  http_server_rust-tokio  [.] alloc::fmt::format::format_inner
+                                +0.16%  http_server_rust-tokio  [.] http::header::map::hash_elem_using
+                                +0.16%  http_server_rust-tokio  [.] tokio::runtime::context::scoped::Scoped<T>::set
+                                +0.16%  http_server_rust-tokio  [.] alloc::string::String::from_utf8_lossy
+                                +0.16%  http_server_rust-tokio  [.] bytes::bytes::Bytes::copy_from_slice
+                                +0.16%  http_server_rust-tokio  [.] futures_core::task::__internal::atomic_waker::AtomicWaker::wake
+                                +0.16%  http_server_rust-tokio  [.] tokio::runtime::context::with_scheduler
+                                +0.16%  http_server_rust-tokio  [.] _RNvCs691rhTbG0Ee_7___rustc11___rdl_alloc
+                                +0.16%  http_server_rust-tokio  [.] hyper::proto::h1::dispatch::Dispatcher<D,Bs,I,T>::poll_flush
+                                +0.15%  http_server_rust-tokio  [.] bytes::bytes_mut::BytesMut::split_to
+                                +0.15%  http_server_rust-tokio  [.] bytes::bytes_mut::shared_v_clone
+                                +0.15%  http_server_rust-tokio  [.] tokio::runtime::io::registration::Registration::poll_io
+                                +0.15%  http_server_rust-tokio  [.] _ZN5tokio7runtime4time5wheel5Wheel15next_expiration17ha2fceb45c615a297E.llvm.6372257336704580174
+                                +0.15%  http_server_rust-tokio  [.] bytes::bytes_mut::BytesMut::reserve_inner
+                                +0.15%  http_server_rust-tokio  [.] hyper::proto::h1::conn::State::try_keep_alive
+                                +0.15%  http_server_rust-tokio  [.] hyper::proto::h1::decode::Decoder::decode
+                                +0.14%  http_server_rust-tokio  [.] <hyper::proto::h1::dispatch::Server<S,hyper::body::body::Body> as hyper::proto::h1::dispatch::Dispatch>::recv_msg
+                                +0.14%  http_server_rust-tokio  [.] alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle
+                                +0.14%  http_server_rust-tokio  [.] hyper::proto::h1::io::Buffered<T,B>::poll_read_from_io
+                                +0.14%  http_server_rust-tokio  [.] tokio::runtime::scheduler::current_thread::Context::park
+                                +0.14%  [kernel.kallsyms]       [k] copy_iovec_from_user
+                                +0.14%  http_server_rust-tokio  [.] _ZN4core3ptr127drop_in_place$LT$futures_channel..mpsc..Sender$LT$core..result..Result$LT$bytes..bytes..Bytes$C$hyper..error..Error$GT$$GT$$GT$17h7ad36910938e239aE.llvm.3914317851477617025
+                                +0.14%  http_server_rust-tokio  [.] futures_channel::mpsc::channel
+                                +0.14%  http_server_rust-tokio  [.] tokio::runtime::task::raw::schedule
+                                +0.13%  http_server_rust-tokio  [.] tokio::runtime::task::state::State::transition_to_idle
+                                +0.13%  http_server_rust-tokio  [.] <&mio::net::tcp::stream::TcpStream as std::io::Write>::write_vectored
+                                +0.13%  http_server_rust-tokio  [.] tokio::process::imp::orphan::OrphanQueueImpl<T>::reap_orphans
+                                +0.13%  http_server_rust-tokio  [.] tokio::runtime::io::scheduled_io::ScheduledIo::wake
+                                +0.13%  http_server_rust-tokio  [.] tokio::runtime::scheduler::current_thread::Context::enter
+                                +0.12%  http_server_rust-tokio  [.] tokio::runtime::task::state::State::transition_to_running
+                                +0.12%  http_server_rust-tokio  [.] <&mio::net::tcp::stream::TcpStream as std::io::Read>::read
+                                +0.11%  http_server_rust-tokio  [.] <tokio::net::tcp::stream::TcpStream as tokio::io::async_write::AsyncWrite>::poll_write_vectored
+                                +0.11%  http_server_rust-tokio  [.] <tokio::runtime::task::core::TaskIdGuard as core::ops::drop::Drop>::drop
+                                +0.11%  http_server_rust-tokio  [.] hyper::proto::h1::conn::Conn<I,B,T>::poll_read_body
+                                +0.11%  http_server_rust-tokio  [.] tokio::runtime::scheduler::current_thread::<impl tokio::runtime::task::Schedule for alloc::sync::Arc<tokio::runtime::scheduler::current_thread::Handle>>::schedule
+                                +0.11%  http_server_rust-tokio  [.] core::fmt::num::imp::<impl u32>::_fmt
+                                +0.11%  http_server_rust-tokio  [.] hyper::proto::h1::conn::Conn<I,B,T>::poll_flush
+                                +0.11%  http_server_rust-tokio  [.] tokio::runtime::time::<impl tokio::runtime::time::handle::Handle>::process_at_sharded_time
+                                +0.10%  http_server_rust-tokio  [.] <http::header::map::Drain<T> as core::ops::drop::Drop>::drop
+                                +0.10%  http_server_rust-tokio  [.] core::str::converts::from_utf8
+                                +0.10%  http_server_rust-tokio  [.] <futures_channel::mpsc::Receiver<T> as futures_core::stream::Stream>::poll_next
+                                +0.10%  http_server_rust-tokio  [.] _RNvCs691rhTbG0Ee_7___rustc12___rust_alloc
+                                +0.10%  http_server_rust-tokio  [.] bytes::bytes_mut::BytesMut::advance_unchecked
+                                +0.10%  http_server_rust-tokio  [.] httparse::simd::avx2::match_header_value_vectored
+                                +0.10%  http_server_rust-tokio  [.] httparse::simd::avx2::match_uri_vectored
+                                +0.09%  http_server_rust-tokio  [.] _ZN5tokio7runtime4time6Driver13park_internal17ha11682dc4024d44aE.llvm.10628929417070594826
+                                +0.09%  http_server_rust-tokio  [.] core::fmt::Formatter::pad_integral::write_prefix
+                                +0.09%  http_server_rust-tokio  [.] core::fmt::write
+                                +0.09%  http_server_rust-tokio  [.] tokio::runtime::task::state::State::ref_dec
+                                +0.09%  http_server_rust-tokio  [.] tokio::runtime::task::waker::clone_waker
+                                +0.09%  http_server_rust-tokio  [.] _RNvCs691rhTbG0Ee_7___rustc13___rdl_dealloc
+                                +0.09%  http_server_rust-tokio  [.] bytes::bytes_mut::BytesMut::freeze
+                                +0.09%  http_server_rust-tokio  [.] http::header::name::StandardHeader::as_str
+                                +0.09%  http_server_rust-tokio  [.] tokio::runtime::task::core::TaskIdGuard::enter
+                                +0.08%  http_server_rust-tokio  [.] <futures_channel::mpsc::Receiver<T> as core::ops::drop::Drop>::drop
+                                +0.08%  http_server_rust-tokio  [.] hyper::body::body::Sender::try_send_data
+                                +0.08%  http_server_rust-tokio  [.] hyper::proto::h1::conn::Conn<I,B,T>::maybe_notify
+                                +0.08%  http_server_rust-tokio  [.] tokio::runtime::task::raw::poll
+                                +0.08%  http_server_rust-tokio  [.] <&std::os::unix::net::stream::UnixStream as std::io::Read>::read
+                                +0.08%  http_server_rust-tokio  [.] http::header::map::HeaderMap<T>::insert
+                                +0.08%  http_server_rust-tokio  [.] std::sys::pal::unix::time::Timespec::now
+                                +0.07%  http_server_rust-tokio  [.] <hyper::common::watch::Sender as core::ops::drop::Drop>::drop
+                                +0.07%  http_server_rust-tokio  [.] <tokio::runtime::coop::with_budget::ResetGuard as core::ops::drop::Drop>::drop
+                                +0.07%  http_server_rust-tokio  [.] http::uri::Uri::from_shared
+                                +0.07%  libc.so.6               [.] __GI___shutdown
+                                +0.07%  http_server_rust-tokio  [.] <hyper::proto::h1::role::Server as hyper::proto::h1::Http1Transaction>::update_date
+                                +0.07%  http_server_rust-tokio  [.] hyper::common::date::extend
+                                +0.07%  http_server_rust-tokio  [.] hyper::proto::h1::conn::Conn<I,B,T>::write_full_msg
+                                +0.07%  http_server_rust-tokio  [.] hyper::proto::h1::role::record_header_indices
+                                +0.06%  http_server_rust-tokio  [.] _ZN15futures_channel4mpsc27BoundedSenderInner$LT$T$GT$13poll_unparked17he82928700f0c943dE.llvm.7613315850459761880
+                                +0.06%  http_server_rust-tokio  [.] std::time::SystemTime::now
+                                +0.06%  http_server_rust-tokio  [.] _ZN4core3ops8function6FnOnce9call_once17h4d0f67371d6547b1E.llvm.9583443189825771834
+                                +0.06%  http_server_rust-tokio  [.] _ZN4core3ptr49drop_in_place$LT$http..header..map..HeaderMap$GT$17h3b4d2317cdc45ddeE.llvm.3914317851477617025
+                                +0.06%  http_server_rust-tokio  [.] _ZN5tokio7runtime6signal6Driver7process17h4e699e96eb9f7487E.llvm.13907854464508165066
+                                +0.06%  [kernel.kallsyms]       [k] __x64_sys_writev
+                                +0.06%  http_server_rust-tokio  [.] _ZN5bytes5bytes11shared_drop17h2095e62f17bf7a83E.llvm.9761733006910087499
+                                +0.06%  http_server_rust-tokio  [.] core::alloc::layout::Layout::is_size_align_valid
+                                +0.05%  http_server_rust-tokio  [.] <alloc::borrow::Cow<str> as alloc::string::SpecToString>::spec_to_string
+                                +0.05%  http_server_rust-tokio  [.] _ZN4core3ptr116drop_in_place$LT$core..option..Option$LT$http_server_rust_tokio..handle_request..$u7b$$u7b$closure$u7d$$u7d$$GT$$GT$17h974cb6519e8e2a98E.llvm.3914317851477617025
+                                +0.05%  http_server_rust-tokio  [.] bytes::bytes::static_drop
+                                +0.05%  http_server_rust-tokio  [.] http::header::map::HeaderMap<T>::try_reserve
+                                +0.05%  [kernel.kallsyms]       [k] do_writev
+                                +0.05%  http_server_rust-tokio  [.] <alloc::vec::Vec<T,A> as alloc::vec::spec_extend::SpecExtend<&T,core::slice::iter::Iter<T>>>::spec_extend
+                                +0.05%  http_server_rust-tokio  [.] <hyper::proto::h1::conn::KA as core::ops::bit::BitAndAssign<bool>>::bitand_assign
+                                +0.05%  http_server_rust-tokio  [.] http::response::Parts::new
+                                +0.05%  http_server_rust-tokio  [.] hyper::proto::h1::encode::Encoder::danger_full_buf
+                                +0.05%  http_server_rust-tokio  [.] std::time::Instant::now
+                                +0.05%  http_server_rust-tokio  [.] tokio::runtime::io::registration_set::RegistrationSet::allocate
+                                +0.05%  http_server_rust-tokio  [.] tokio::runtime::scheduler::current_thread::Handle::reset_woken
+                                +0.04%  [kernel.kallsyms]       [k] iovec_from_user.part.0
+                                +0.04%  http_server_rust-tokio  [.] _ZN4core3ptr35drop_in_place$LT$http..uri..Uri$GT$17hc12d83938a7a8605E.llvm.3914317851477617025
+                                +0.04%  http_server_rust-tokio  [.] core::fmt::Formatter::pad
+                                +0.04%  http_server_rust-tokio  [.] core::fmt::Formatter::pad_integral
+                                +0.04%  http_server_rust-tokio  [.] hyper::proto::h1::io::WriteBuf<B>::can_buffer
+                                +0.04%  libc.so.6               [.] _mid_memalign.isra.0
+                                +0.04%  http_server_rust-tokio  [.] httparse::Request::parse_with_uninit_headers
+                                +0.04%  http_server_rust-tokio  [.] httparse::simd::runtime::match_uri_vectored
+                                +0.04%  http_server_rust-tokio  [.] tokio::util::sharded_list::ShardedList<L,<L as tokio::util::linked_list::Link>::Target>::remove
+                                +0.03%  [kernel.kallsyms]       [k] __import_iovec
+                                +0.03%  [kernel.kallsyms]       [k] import_iovec
+                                +0.03%  [vdso]                  [.] __vdso_clock_gettime
+                                +0.03%  http_server_rust-tokio  [.] <bytes::bytes::Bytes as core::convert::From<alloc::vec::Vec<u8>>>::from
+                                +0.03%  http_server_rust-tokio  [.] <tokio::net::tcp::stream::TcpStream as tokio::io::async_read::AsyncRead>::poll_read
+                                +0.03%  http_server_rust-tokio  [.] _RNvCs691rhTbG0Ee_7___rustc14___rust_dealloc
+                                +0.03%  http_server_rust-tokio  [.] _ZN5alloc7raw_vec11finish_grow17h094864edd85e7bf3E.llvm.2727278488905433388
+                                +0.03%  http_server_rust-tokio  [.] _ZN5tokio7runtime4task4list19OwnedTasks$LT$S$GT$10bind_inner17hcfb71dd7f5cbdaecE.llvm.16435387178384556112
+                                +0.03%  http_server_rust-tokio  [.] core::fmt::num::imp::<impl core::fmt::Display for u32>::fmt
+                                +0.03%  http_server_rust-tokio  [.] http::request::Parts::new
+                                +0.03%  http_server_rust-tokio  [.] tokio::runtime::time::<impl tokio::runtime::time::handle::Handle>::process
+                                +0.03%  [kernel.kallsyms]       [k] tcp_grow_window
+                                +0.03%  http_server_rust-tokio  [.] <bytes::bytes::Bytes as bytes::buf::buf_impl::Buf>::copy_to_bytes
+                                +0.03%  http_server_rust-tokio  [.] <hyper::body::body::Body as http_body::Body>::poll_data
+                                +0.03%  http_server_rust-tokio  [.] _ZN22http_server_rust_tokio4main28_$u7b$$u7b$closure$u7d$$u7d$17h09d1094cea43cd73E.llvm.1007123900905502742
+                                +0.03%  http_server_rust-tokio  [.] _ZN5bytes5bytes11static_drop17h3f4fe0bf2e2a3dcbE.llvm.9761733006910087499
+                                +0.03%  http_server_rust-tokio  [.] core::ptr::drop_in_place<core::option::Option<alloc::boxed::Box<hyper::body::body::Extra>>>
+                                +0.03%  http_server_rust-tokio  [.] hyper::proto::h1::conn::Conn<I,B,T>::poll_read_keep_alive
+                                +0.03%  http_server_rust-tokio  [.] hyper::proto::h1::role::encode_headers
+                                +0.03%  http_server_rust-tokio  [.] tokio::runtime::driver::Driver::park
+                                +0.03%  [kernel.kallsyms]       [k] sock_def_wakeup
+                                +0.03%  http_server_rust-tokio  [.] <hyper::proto::h1::io::Buffered<T,B> as hyper::proto::h1::io::MemRead>::read_mem
+                                +0.03%  http_server_rust-tokio  [.] _ZN4core3ptr112drop_in_place$LT$hyper..body..to_bytes..to_bytes$LT$hyper..body..body..Body$GT$..$u7b$$u7b$closure$u7d$$u7d$$GT$17h40446b56cbbcac91E.llvm.3914317851477617025
+                                +0.03%  http_server_rust-tokio  [.] futures_channel::mpsc::queue::Queue<T>::pop_spin
+                                +0.02%  [kernel.kallsyms]       [k] eventfd_poll
+                                +0.02%  http_server_rust-tokio  [.] <alloc::string::String as core::fmt::Display>::fmt
+                                +0.02%  http_server_rust-tokio  [.] <tokio::runtime::io::scheduled_io::Readiness as core::future::future::Future>::poll
+                                +0.02%  http_server_rust-tokio  [.] core::ptr::drop_in_place<core::option::Option<http::method::Method>>
+                                +0.02%  http_server_rust-tokio  [.] httparse::parse_version
+                                +0.02%  http_server_rust-tokio  [.] hyper::error::Error::new_incomplete
+                                +0.02%  http_server_rust-tokio  [.] hyper::server::conn::Http<E>::serve_connection
+                                +0.02%  http_server_rust-tokio  [.] tokio::io::poll_evented::PollEvented<E>::new_with_interest
+                                +0.02%  [kernel.kallsyms]       [k] __lruvec_stat_mod_folio
+                                +0.02%  [kernel.kallsyms]       [k] inet_shutdown
+                                +0.02%  http_server_rust-tokio  [.] _ZN4core3ptr200drop_in_place$LT$hyper..server..conn..Connection$LT$tokio..net..tcp..stream..TcpStream$C$hyper..service..util..ServiceFn$LT$http_server_rust_tokio..handle_request$C$hyper..body..body..Body$GT$$GT$$GT$17h045dfa26c31a4c03E.llvm.17960325064795354612
+                                +0.02%  http_server_rust-tokio  [.] hyper::body::length::DecodedLength::checked_new
+                                +0.02%  http_server_rust-tokio  [.] hyper::proto::h1::conn::Conn<I,B,T>::force_io_read
+                                +0.02%  http_server_rust-tokio  [.] hyper::proto::h1::conn::Conn<I,B,T>::poll_shutdown
+                                +0.02%  http_server_rust-tokio  [.] std::sys::pal::unix::time::Timespec::sub_timespec
+                                +0.02%  http_server_rust-tokio  [.] tokio::util::metric_atomics::MetricAtomicU64::add
+                                +0.02%  http_server_rust-tokio  [.] tokio::util::sharded_list::ShardGuard<L,<L as tokio::util::linked_list::Link>::Target>::push
+                                +0.02%  libc.so.6               [.] realloc
+                                +0.01%  [kernel.kallsyms]       [k] __sys_shutdown
+                                +0.01%  [kernel.kallsyms]       [k] eventfd_write
+                                +0.01%  [kernel.kallsyms]       [k] handle_mm_fault
+                                +0.01%  [kernel.kallsyms]       [k] tcp_xmit_recovery
+                                +0.01%  http_server_rust-tokio  [.] <tokio::io::poll_evented::PollEvented<E> as core::ops::drop::Drop>::drop
+                                +0.01%  http_server_rust-tokio  [.] <tokio::runtime::coop::RestoreOnPending as core::ops::drop::Drop>::drop
+                                +0.01%  http_server_rust-tokio  [.] <tokio::runtime::io::registration::Registration as core::ops::drop::Drop>::drop
+                                +0.01%  http_server_rust-tokio  [.] hyper::common::date::CachedDate::check
+                                +0.01%  http_server_rust-tokio  [.] tokio::runtime::scheduler::current_thread::Handle::spawn
+                                +0.01%  http_server_rust-tokio  [.] tokio::runtime::scheduler::defer::Defer::is_empty
+                                +0.01%  http_server_rust-tokio  [.] tokio::runtime::task::state::State::drop_join_handle_fast
+                                +0.01%  http_server_rust-tokio  [.] tokio::runtime::time::wheel::Wheel::poll
+                                +0.01%  http_server_rust-tokio  [.] tokio::util::wake::clone_arc_raw
+                                +0.01%  libc.so.6               [.] _int_realloc
+                                +0.01%  [kernel.kallsyms]       [k] __pte_offset_map
+                                +0.01%  [kernel.kallsyms]       [k] __put_partials
+                                +0.01%  [kernel.kallsyms]       [k] __x64_sys_close
+                                +0.01%  [kernel.kallsyms]       [k] __x86_indirect_thunk_rdx
+                                +0.01%  [kernel.kallsyms]       [k] inet_sk_state_store
+                                +0.01%  [kernel.kallsyms]       [k] native_queued_spin_lock_slowpath
+                                +0.01%  [kernel.kallsyms]       [k] netlink_has_listeners
+                                +0.01%  [kernel.kallsyms]       [k] vma_alloc_folio_noprof
+                                +0.01%  http_server_rust-tokio  [.] <str as core::fmt::Display>::fmt
+                                +0.01%  http_server_rust-tokio  [.] core::ptr::drop_in_place<core::result::Result<(mio::net::tcp::stream::TcpStream,core::net::socket_addr::SocketAddr),std::io::error::Error>>
+                                +0.01%  http_server_rust-tokio  [.] futures_channel::mpsc::SenderTask::notify
+                                +0.01%  http_server_rust-tokio  [.] hyper::proto::h1::io::Buffered<T,B>::can_headers_buf
+                                +0.01%  http_server_rust-tokio  [.] tokio::net::tcp::stream::TcpStream::new
+                                +0.01%  http_server_rust-tokio  [.] tokio::runtime::io::registration::Registration::clear_readiness
+                                +0.01%  http_server_rust-tokio  [.] tokio::runtime::io::registration::Registration::handle
+                                +0.01%  http_server_rust-tokio  [.] tokio::runtime::io::registration::Registration::new_with_interest_and_handle
+                                +0.01%  http_server_rust-tokio  [.] tokio::runtime::scheduler::current_thread::Context::park_yield
+                                +0.01%  http_server_rust-tokio  [.] tokio::runtime::task::core::Cell<T,S>::new
+                                +0.01%  http_server_rust-tokio  [.] tokio::runtime::task::id::Id::next
+                                +0.01%  http_server_rust-tokio  [.] tokio::util::wake::wake_arc_raw
+                                +0.00%  [kernel.kallsyms]       [k] __fsnotify_inode_delete
+                                +0.00%  [kernel.kallsyms]       [k] __ip_append_data
+                                +0.00%  [kernel.kallsyms]       [k] __ip_dev_find
+                                +0.00%  [kernel.kallsyms]       [k] __mem_cgroup_charge
+                                +0.00%  [kernel.kallsyms]       [k] __module_get
+                                +0.00%  [kernel.kallsyms]       [k] __percpu_counter_compare
+                                +0.00%  [kernel.kallsyms]       [k] __rb_insert_augmented
+                                +0.00%  [kernel.kallsyms]       [k] __vm_area_free
+                                +0.00%  [kernel.kallsyms]       [k] __wake_up
+                                +0.00%  [kernel.kallsyms]       [k] __x64_sys_shutdown
+                                +0.00%  [kernel.kallsyms]       [k] _raw_write_unlock_bh
+                                +0.00%  [kernel.kallsyms]       [k] alloc_anon_folio
+                                +0.00%  [kernel.kallsyms]       [k] dput
+                                +0.00%  [kernel.kallsyms]       [k] folio_add_file_rmap_ptes
+                                +0.00%  [kernel.kallsyms]       [k] folio_add_new_anon_rmap
+                                +0.00%  [kernel.kallsyms]       [k] get_vma_policy
+                                +0.00%  [kernel.kallsyms]       [k] inet_label_sock_perm
+                                +0.00%  [kernel.kallsyms]       [k] inode_wait_for_writeback
+                                +0.00%  [kernel.kallsyms]       [k] kick_defer_list_purge
+                                +0.00%  [kernel.kallsyms]       [k] krc_this_cpu_lock
+                                +0.00%  [kernel.kallsyms]       [k] llist_add_batch
+                                +0.00%  [kernel.kallsyms]       [k] make_kuid
+                                +0.00%  [kernel.kallsyms]       [k] mas_next_slot
+                                +0.00%  [kernel.kallsyms]       [k] mas_wr_end_piv
+                                +0.00%  [kernel.kallsyms]       [k] mksaveddirty_shift
+                                +0.00%  [kernel.kallsyms]       [k] native_set_pte
+                                +0.00%  [kernel.kallsyms]       [k] next_uptodate_folio
+                                +0.00%  [kernel.kallsyms]       [k] path_put
+                                +0.00%  [kernel.kallsyms]       [k] propagate_protected_usage
+                                +0.00%  [kernel.kallsyms]       [k] pte_offset_map_nolock
+                                +0.00%  [kernel.kallsyms]       [k] put_pid.part.0
+                                +0.00%  [kernel.kallsyms]       [k] put_unused_fd
+                                +0.00%  [kernel.kallsyms]       [k] sched_autogroup_exit
+                                +0.00%  [kernel.kallsyms]       [k] sched_mm_cid_remote_clear
+                                +0.00%  [kernel.kallsyms]       [k] security_file_open
+                                +0.00%  [kernel.kallsyms]       [k] security_sk_free
+                                +0.00%  [kernel.kallsyms]       [k] security_socket_shutdown
+                                +0.00%  [kernel.kallsyms]       [k] smp_call_function_single_async
+                                +0.00%  [kernel.kallsyms]       [k] tcp_shutdown
+                                +0.00%  [kernel.kallsyms]       [k] tcp_v4_send_ack
+                                +0.00%  [kernel.kallsyms]       [k] tmigr_handle_remote
+                                +0.00%  [kernel.kallsyms]       [k] uncharge_batch
+                                +0.00%  [kernel.kallsyms]       [k] unmap_region.constprop.0
+                                +0.00%  http_server_rust-tokio  [.] <alloc::collections::vec_deque::VecDeque<T,A> as core::ops::drop::Drop>::drop
+                                +0.00%  http_server_rust-tokio  [.] <tokio::runtime::io::scheduled_io::Readiness as core::ops::drop::Drop>::drop
+                                +0.00%  http_server_rust-tokio  [.] _ZN4core3ptr41drop_in_place$LT$http..request..Parts$GT$17hc2cce8f8febdca2aE.llvm.3914317851477617025
+                                +0.00%  http_server_rust-tokio  [.] _ZN4core3ptr67drop_in_place$LT$tokio..runtime..io..registration..Registration$GT$17h0edcdb0caea2c4dbE.llvm.17960325064795354612
+                                +0.00%  http_server_rust-tokio  [.] _ZN5alloc7raw_vec11finish_grow17hf1aae75416e0424cE.llvm.3574000558963218147
+                                +0.00%  http_server_rust-tokio  [.] _ZN5tokio7runtime4task7harness20Harness$LT$T$C$S$GT$8complete17h8a6d6d9261037945E.llvm.18055380296010461603
+                                +0.00%  http_server_rust-tokio  [.] http::header::map::HeaderMap<T>::try_grow
+                                +0.00%  http_server_rust-tokio  [.] hyper::proto::h1::conn::State::close_write
+                                +0.00%  http_server_rust-tokio  [.] mio::sys::unix::waker::Waker::wake
+                                +0.00%  http_server_rust-tokio  [.] tokio::runtime::io::driver::Handle::add_source
+                                +0.00%  http_server_rust-tokio  [.] tokio::runtime::io::driver::Handle::deregister_source
+                                +0.00%  http_server_rust-tokio  [.] tokio::runtime::io::registration_set::RegistrationSet::deregister
+                                +0.00%  http_server_rust-tokio  [.] tokio::runtime::io::registration_set::RegistrationSet::release
+                                +0.00%  http_server_rust-tokio  [.] tokio::runtime::task::state::State::transition_to_terminal
+                                +0.00%  http_server_rust-tokio  [.] tokio::task::spawn::spawn
+                                +0.00%  http_server_rust-tokio  [.] tokio::util::metric_atomics::MetricAtomicUsize::increment
+                                +0.00%  ld-linux-x86-64.so.2    [.] _dlfo_sort_mappings
+                                +0.00%  libc.so.6               [.] __default_morecore@GLIBC_2.2.5
