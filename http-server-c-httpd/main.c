@@ -93,7 +93,7 @@ static enum MHD_Result json_endpoint(struct MHD_Connection *connection,
     // Custom JSON implementation
     char *id_str = json_get(con_info->post_data, "id");
     char *value_str = json_get(con_info->post_data, "value");
-    if (id_str) {
+    if (id_str && value_str) {
       uint32_t id = (uint32_t)atoi(id_str);
       id++;
       
@@ -103,6 +103,7 @@ static enum MHD_Result json_endpoint(struct MHD_Connection *connection,
       
       char *json_response = strdup(response_json);
       free(id_str);
+      free(value_str);
       return send_response(connection, json_response, MHD_HTTP_OK,
                            "application/json");
     } else {

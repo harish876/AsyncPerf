@@ -29,6 +29,7 @@
  */
 
 // NESTED JSON IS NOT SUPPORTED YET
+#[allow(dead_code)]
 const JSON_MAXPATHLEVEL: usize = 10;
 
 pub fn json_get(jsonstr: &str, key: &str) -> Option<String> {
