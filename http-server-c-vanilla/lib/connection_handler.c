@@ -1,6 +1,10 @@
 #include "connection_handler.h"
 #include "logging.c"
+#ifdef CUSTOM_JSON
+#include "json.c"
+#else
 #include "yyjson.h"
+#endif
 #include <ctype.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -119,6 +123,38 @@ char *process_http_request(const char *request) {
     }
   } else if (strcmp(method, "POST") == 0 && strcmp(path, "/json") == 0) {
     if (body && *body) {
+#ifdef CUSTOM_JSON
+      // Custom JSON implementation
+      char *id_str = json_get(body, "id");
+      char *value_str = json_get(body, "value");
+      if (id_str) {
+        uint32_t id = (uint32_t)atoi(id_str);
+        //Modify the JSON object
+        id++;
+        char response_json[256];
+        snprintf(response_json, sizeof(response_json),
+                 "{\"id\":%u,\"value\":\"%s\"}", id, value_str);
+
+        size_t json_len = strlen(response_json);
+        size_t response_size = json_len + 100;
+        response = malloc(response_size);
+        if (response) {
+          snprintf(response, response_size,
+                   "HTTP/1.1 200 OK\r\n"
+                   "Content-Type: application/json\r\n"
+                   "Content-Length: %zu\r\n"
+                   "\r\n"
+                   "%s",
+                   json_len, response_json);
+        }
+        free(id_str);
+        free(value_str);
+      } else {
+        LOG_ERROR("Failed to parse JSON body: missing id or value fields");
+        response = strdup("HTTP/1.1 400 Bad Request\r\n\r\n");
+      }
+#else
+      // Original yyjson implementation
       yyjson_doc *doc = yyjson_read(body, strlen(body), 0);
       if (doc) {
         yyjson_val *root = yyjson_doc_get_root(doc);
@@ -164,6 +200,7 @@ char *process_http_request(const char *request) {
         LOG_ERROR("Failed to parse JSON body: invalid JSON format");
         response = strdup("HTTP/1.1 400 Bad Request\r\n\r\n");
       }
+#endif
     } else {
       response = strdup("HTTP/1.1 400 Bad Request\r\n\r\n");
     }

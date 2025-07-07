@@ -38,14 +38,15 @@ endif()
 # Include the http-parser directory for header files
 include_directories(${unofficial-http-parser_INCLUDE_DIRS})
 
+add_library(json STATIC lib/json.c)
 add_library(thread_pool STATIC lib/thread_pool.c)
 add_library(connection_handler STATIC lib/connection_handler.c)
 add_library(server STATIC lib/server.c)
 add_library(logging STATIC lib/logging.c)
 
 # Link the http-parser library to the connection_handler library
-target_link_libraries(connection_handler PRIVATE unofficial::http_parser::http_parser yyjson logging)
-target_link_libraries(server PRIVATE connection_handler thread_pool logging)
+target_link_libraries(connection_handler PRIVATE unofficial::http_parser::http_parser yyjson logging json)
+target_link_libraries(server PRIVATE connection_handler thread_pool logging json)
 
 add_executable(http_server_c ${SOURCE_FILES})
 
@@ -53,11 +54,21 @@ target_link_libraries(http_server_c PRIVATE pthread unofficial::http_parser::htt
 
 # Add an option to toggle the use of http-parser
 option(USE_HTTP_PARSER "Set to ON to use http-parser, OFF for manual parsing" OFF)
+
+# Add an option to toggle the use of custom JSON parser
+option(CUSTOM_JSON "Set to ON to use custom JSON parser, OFF for yyjson" ON)
+
 add_definitions(-DLOG_LEVEL=LOG_LEVEL_INFO)
 
-# Pass the option as a compile definition
+# Pass the options as compile definitions
 if(USE_HTTP_PARSER)
     target_compile_definitions(connection_handler PRIVATE USE_HTTP_PARSER=1)
 else()
     target_compile_definitions(connection_handler PRIVATE USE_HTTP_PARSER=0)
+endif()
+
+if(CUSTOM_JSON)
+    target_compile_definitions(connection_handler PRIVATE CUSTOM_JSON=1)
+else()
+    target_compile_definitions(connection_handler PRIVATE CUSTOM_JSON=0)
 endif()

@@ -25,7 +25,11 @@
 
 #include "stdio.h"
 #include "string.h"
+#ifdef CUSTOM_JSON
+#include "lib/json.c"
+#else
 #include "yyjson.h"
+#endif
 #include <microhttpd.h>
 #include <netinet/in.h>
 #include <stdlib.h>
@@ -85,6 +89,28 @@ static enum MHD_Result json_endpoint(struct MHD_Connection *connection,
     *upload_data_size = 0;
     return MHD_YES;
   } else {
+#ifdef CUSTOM_JSON
+    // Custom JSON implementation
+    char *id_str = json_get(con_info->post_data, "id");
+    char *value_str = json_get(con_info->post_data, "value");
+    if (id_str) {
+      uint32_t id = (uint32_t)atoi(id_str);
+      id++;
+      
+      char response_json[256];
+      snprintf(response_json, sizeof(response_json),
+               "{\"id\":%u,\"value\":\"%s\"}", id, value_str);
+      
+      char *json_response = strdup(response_json);
+      free(id_str);
+      return send_response(connection, json_response, MHD_HTTP_OK,
+                           "application/json");
+    } else {
+      return send_response(
+          connection, strdup("Invalid JSON: Missing or invalid 'id' field"),
+          MHD_HTTP_BAD_REQUEST, "application/json");
+    }
+#else
     yyjson_doc *doc =
         yyjson_read(con_info->post_data, con_info->post_data_size, 0);
     if (!doc) {
@@ -116,6 +142,7 @@ static enum MHD_Result json_endpoint(struct MHD_Connection *connection,
           connection, strdup("Invalid JSON: Missing or invalid 'id' field"),
           MHD_HTTP_BAD_REQUEST, "application/json");
     }
+#endif
   }
 }
 

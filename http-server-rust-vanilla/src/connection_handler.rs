@@ -1,14 +1,7 @@
 use std::collections::HashMap;
 
 use log::{debug, error};
-use serde::{Deserialize, Serialize};
-use serde_json::Result as JsonResult;
-
-#[derive(Deserialize, Serialize, Debug)]
-struct JsonBody {
-    id: u32,
-    value: String,
-}
+use crate::json;
 
 pub enum ConnectionStatus {
     Complete,
@@ -105,23 +98,28 @@ pub fn process_http_request(request_str: &str) -> String {
             .unwrap_or_else(|| "application/json".to_string());
 
         if content_type.contains("application/json") && !body.is_empty() {
-            let json_result: JsonResult<JsonBody> = serde_json::from_str(body);
+            let id_str = json::json_get(body, "id");
+            let value_str = json::json_get(body, "value");
 
-            match json_result {
-                Ok(mut json_body) => {
-                    json_body.id += 1;
-                    if let Ok(modified_body) = serde_json::to_string(&json_body) {
+            match (id_str, value_str) {
+                (Some(id_str), Some(value_str)) => {
+                    if let Ok(old_id) = id_str.parse::<u32>() {
+                        let new_id = old_id + 1;
+                        
+                        let modified_body = format!(r#"{{"id":{},"value":"{}"}}"#, new_id, value_str);
+                        
                         response = format!(
                             "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\n\r\n{}",
                             modified_body.len(),
                             modified_body
                         );
                     } else {
-                        response = "HTTP/1.1 500 Internal Server Error\r\n\r\n".to_string();
+                        error!("Failed to parse id as u32: {}", id_str);
+                        response = "HTTP/1.1 400 Bad Request\r\n\r\n".to_string();
                     }
                 }
-                Err(e) => {
-                    error!("Failed to parse JSON body: {}", e);
+                _ => {
+                    error!("Failed to parse JSON body - missing required fields");
                     response = "HTTP/1.1 400 Bad Request\r\n\r\n".to_string();
                 }
             }

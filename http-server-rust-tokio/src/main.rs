@@ -2,17 +2,10 @@ use hyper::header::CONTENT_TYPE;
 use hyper::server::conn::Http;
 use hyper::service::service_fn;
 use hyper::{Body, Method, Request, Response, StatusCode};
-use serde::{Deserialize, Serialize};
-use serde_json::json;
 use std::convert::Infallible;
 use std::net::SocketAddr;
 use tokio::net::TcpListener;
-
-#[derive(Deserialize, Serialize, Debug)]
-struct JsonBody {
-    id: u32,
-    value: String,
-}
+mod json;
 
 async fn handle_request(req: Request<Body>) -> Result<Response<Body>, Infallible> {
     let path = req.uri().path().to_string();
@@ -29,20 +22,34 @@ async fn handle_request(req: Request<Body>) -> Result<Response<Body>, Infallible
         Ok(response)
     } else if method == Method::POST && path == "/json" {
         let whole_body = hyper::body::to_bytes(req.into_body()).await.unwrap();
-        let json_body: Result<JsonBody, _> = serde_json::from_slice(&whole_body);
+        let body_str = String::from_utf8_lossy(&whole_body);
+        
+        let id_str = json::json_get(&body_str, "id");
+        let value_str = json::json_get(&body_str, "value");
 
-        match json_body {
-            Ok(mut body) => {
-                body.id += 1;
-                let modified_body = serde_json::to_string(&body).unwrap();
-                let mut response = Response::new(Body::from(modified_body));
-                response
-                    .headers_mut()
-                    .insert(CONTENT_TYPE, "application/json".parse().unwrap());
-                Ok(response)
+        match (id_str, value_str) {
+            (Some(id_str), Some(value_str)) => {
+                if let Ok(old_id) = id_str.parse::<u32>() {
+                    let new_id = old_id + 1;
+                    
+                    let modified_body = format!(r#"{{"id":{},"value":"{}"}}"#, new_id, value_str);
+                    
+                    let mut response = Response::new(Body::from(modified_body));
+                    response
+                        .headers_mut()
+                        .insert(CONTENT_TYPE, "application/json".parse().unwrap());
+                    Ok(response)
+                } else {
+                    let mut response = Response::new(Body::from("Invalid JSON - failed to parse id"));
+                    *response.status_mut() = StatusCode::BAD_REQUEST;
+                    response
+                        .headers_mut()
+                        .insert(CONTENT_TYPE, "application/json".parse().unwrap());
+                    Ok(response)
+                }
             }
-            Err(_) => {
-                let mut response = Response::new(Body::from("Invalid JSON"));
+            _ => {
+                let mut response = Response::new(Body::from("Invalid JSON - missing required fields"));
                 *response.status_mut() = StatusCode::BAD_REQUEST;
                 response
                     .headers_mut()

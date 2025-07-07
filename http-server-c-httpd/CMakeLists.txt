@@ -38,10 +38,22 @@ if(NOT yyjson_POPULATED)
     add_subdirectory(${yyjson_SOURCE_DIR} ${yyjson_BINARY_DIR} EXCLUDE_FROM_ALL)
 endif()
 
+# Add an option to toggle the use of custom JSON parser
+option(CUSTOM_JSON "Set to ON to use custom JSON parser, OFF for yyjson" ON)
+
+add_library(json STATIC lib/json.c)
+
 add_executable(http_server_c-httpd
     ${SOURCE_FILES}main.c
 )
 
-target_link_libraries(http_server_c-httpd PRIVATE ${LIBMICROHTTPD_LIBRARIES} yyjson)
+target_link_libraries(http_server_c-httpd PRIVATE ${LIBMICROHTTPD_LIBRARIES} yyjson json)
 include_directories(${LIBMICROHTTPD_INCLUDE_DIRS})
 link_directories(${LIBMICROHTTPD_LIBRARY_DIRS})
+
+# Pass the CUSTOM_JSON option as compile definition
+if(CUSTOM_JSON)
+    target_compile_definitions(http_server_c-httpd PRIVATE CUSTOM_JSON=1)
+else()
+    target_compile_definitions(http_server_c-httpd PRIVATE CUSTOM_JSON=0)
+endif()
