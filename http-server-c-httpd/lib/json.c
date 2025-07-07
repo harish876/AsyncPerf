@@ -39,9 +39,7 @@ char *json_get(const char *jsonstr, const char *key)
             case '"':
                 in_string = !in_string;
                 if (!in_string) {
-                    // End of string
                     if (looking_for_key) {
-                        // We just finished reading a key
                         current_key[key_index] = '\0';
                         if (strcmp(current_key, key) == 0) {
                             key_found = 1;
@@ -50,7 +48,6 @@ char *json_get(const char *jsonstr, const char *key)
                             key_index = 0;
                         }
                     } else if (key_found) {
-                        // We just finished reading the value
                         value_end = c;
                         if (value_start && value_end > value_start) {
                             int len = value_end - value_start;
@@ -63,7 +60,6 @@ char *json_get(const char *jsonstr, const char *key)
                         }
                     }
                 } else {
-                    // Start of string
                     if (looking_for_key) {
                         key_index = 0;
                     } else if (key_found) {
@@ -78,15 +74,12 @@ char *json_get(const char *jsonstr, const char *key)
                 
             case ':':
                 if (key_found) {
-                    // Skip whitespace after colon
                     c++;
                     while (*c && *c <= ' ') c++;
                     if (*c) {
                         if (*c == '"') {
-                            // String value - start after the quote
                             value_start = c + 1;
                         } else {
-                            // Non-string value - start at current position
                             value_start = c;
                         }
                     }
@@ -98,7 +91,6 @@ char *json_get(const char *jsonstr, const char *key)
             case '}':
             case ']':
                 if (key_found && !in_string) {
-                    // End of value
                     if (value_start) {
                         value_end = c;
                         if (value_end > value_start) {
@@ -127,7 +119,6 @@ char *json_get(const char *jsonstr, const char *key)
         c++;
     }
     
-    // Handle case where value is at the end
     if (key_found && value_start) {
         value_end = c;
         if (value_end > value_start) {
@@ -175,14 +166,12 @@ void json_dump(const char *jsonstr)
             case '"':
                 in_string = !in_string;
                 if (!in_string) {
-                    // End of string
                     if (looking_for_key) {
                         printf("%s", current_key);
                         key_index = 0;
                         looking_for_key = 0;
                     }
                 } else {
-                    // Start of string
                     if (looking_for_key) {
                         key_index = 0;
                     }
